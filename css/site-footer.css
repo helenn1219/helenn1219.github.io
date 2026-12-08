@@ -101,3 +101,7 @@ body:not(.menu-open) nav#mainNav.ft-under :focus-visible{outline-color:#DCE987;}
 ::selection{background:#DCE987;color:#20211F;}
 
 video:focus,video:focus-within,iframe:focus{outline:2px solid #616A15;outline-offset:3px;}
+
+/* 暫時隱藏中文版的 Download CV（導覽列、手機選單、頁尾）。導覽列按鈕用 visibility 保留原位，其他連結整個移除。PDF 檔案仍在 cv/，要恢復時刪掉這段即可。 */
+.hn-cv,.nav-cv{visibility:hidden;}
+.mobile-menu li:has(> a[href$="Helen-Hsieh-CV.pdf"]),.ft-links a[href$="Helen-Hsieh-CV.pdf"]{display:none;}
