@@ -125,7 +125,7 @@ body.menu-open .hn{background:var(--bg) !important;}
 .pj-stage{--mh:calc(100svh - var(--nav-h) - 96px);
   display:grid;grid-template-columns:var(--info) minmax(0,1fr);column-gap:clamp(32px,4vw,56px);
   min-height:100svh;padding:calc(var(--nav-h) + 28px) var(--px) 32px;background-color:var(--bg);}
-.pj--puli{z-index:2;}.pj--mamypoko{z-index:3;}.pj--foxconn{z-index:4;}.pj--museum{z-index:5;}.pj--gomaji{z-index:6;}
+.pj--puli{z-index:2;}.pj--mamypoko{z-index:3;}.pj--foxconn{z-index:4;}.pj--museum{z-index:5;}.pj--gomaji{z-index:6;}.pj--chinchin{z-index:7;}
 
 .pj-info{display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;}
 .pj-bottom{margin-top:18px;}
@@ -178,6 +178,10 @@ body.menu-open .hn{background:var(--bg) !important;}
 
 .comp--gomaji{--F:1.42;--Hf:1.0;}
 .comp--gomaji .c-stage{left:0;top:0;z-index:1;width:calc(var(--u) * .86);border-radius:var(--r-img);box-shadow:0 24px 48px -28px rgba(30,31,28,.45);}
+/* 親親影城：網站地圖在後、成品 mockup 在前，與麻吉卡相同的前後疊放 */
+.comp--chinchin{--F:1.42;--Hf:1.0;}
+.comp--chinchin .c-map{left:0;top:0;z-index:1;width:calc(var(--u) * .86);border-radius:var(--r-img);box-shadow:0 24px 48px -28px rgba(30,31,28,.45);}
+.comp--chinchin .c-kv{right:0;top:calc(var(--u) * .3);z-index:2;width:calc(var(--u) * 1.02);border-radius:var(--r-img);box-shadow:0 28px 56px -26px rgba(30,31,28,.5);}
 .comp--gomaji .c-kv{right:0;top:calc(var(--u) * .22);z-index:2;width:calc(var(--u) * 1.12);filter:drop-shadow(0 26px 30px rgba(30,31,28,.28));}
 
 .cv-live .pj-stage > *,.cv-live .hero-stage > *{transform-origin:50% 0;}
@@ -192,7 +196,7 @@ body.menu-open .hn{background:var(--bg) !important;}
 .cv-live .hero-text,.cv-live .hero-inner{display:flex;flex-direction:column;flex:1 1 auto;}
 .cv-live .hero-row{margin-top:auto;}
 .cv-live .pj{height:calc(200svh + var(--hold,60svh));margin-top:-100svh;}
-.cv-live .pj--gomaji{height:calc(100svh + var(--hold,60svh));}
+.cv-live .pj--chinchin{height:calc(100svh + var(--hold,60svh));}
 
 .cv-live .more{height:calc(100svh + var(--more-run,1600px));padding:0;}
 .cv-live .more-inner{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav-h);}
