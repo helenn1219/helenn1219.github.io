@@ -1,0 +1,73 @@
+/* Case-page spec blocks (MamyPoko, Puli): responsibility split, needs,
+   condition/state tables, step flows and check lists.
+   Light theme only (body.v3-light.v4). Uses each page's --accent. */
+
+.v4 .cs-roles{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
+.v4 .cs-roles > div{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:16px;padding-top:14px;border-top:1px solid rgba(30,31,28,.12);}
+.v4 .cs-roles dt{font-size:14px;font-weight:500;line-height:1.75;letter-spacing:.4px;color:var(--accent);}
+.v4 .cs-roles dd{font-family:var(--sans);font-size:16px;line-height:1.75;color:rgba(30,31,28,.86);}
+.v4 .case-text + .cs-roles,.v4 .cs-source + .cs-roles{margin-top:24px;}
+.v4 .cs-roles--wide{max-width:var(--read);}
+
+.v4 .cs-needs{margin-top:44px;}
+.v4 .cs-needs h2{font-size:14px;font-weight:500;letter-spacing:.8px;line-height:1.5;color:var(--accent);margin-bottom:16px;}
+.v4 .cs-needs ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 28px;}
+.v4 .cs-needs li{padding-top:14px;border-top:1px solid rgba(30,31,28,.16);font-family:var(--sans);font-size:15.5px;line-height:1.7;color:rgba(30,31,28,.8);}
+.v4 .cs-needs b{display:block;margin-bottom:4px;font-size:16px;font-weight:600;color:var(--text);}
+
+.v4 .cs-source{max-width:var(--read);margin:0 0 14px;font-size:13.5px;line-height:1.6;color:rgba(30,31,28,.62);}
+.v4 .case-subhead + .cs-source{margin-top:-6px;}
+
+.v4 .cs-table-wrap{max-width:var(--read);}
+.v4 .cs-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:15px;line-height:1.65;color:rgba(30,31,28,.86);}
+.v4 .cs-table th,.v4 .cs-table td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid rgba(30,31,28,.12);}
+.v4 .cs-table thead th{padding-top:0;font-size:13px;font-weight:500;letter-spacing:.4px;color:var(--accent);border-bottom-color:rgba(30,31,28,.28);}
+.v4 .cs-table tbody th{font-weight:600;color:var(--text);}
+.v4 .cs-table td:last-child{color:rgba(30,31,28,.7);}
+.v4 .cs-table--3 tbody th{width:24%;}
+.v4 .cs-table--3 td:nth-child(2){width:42%;}
+.v4 .cs-table--2 tbody th{width:28%;}
+.v4 .cs-table--2 td:last-child{color:rgba(30,31,28,.86);}
+@media(max-width:640px){
+  .v4 .cs-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .v4 .cs-table,.v4 .cs-table tbody,.v4 .cs-table tr,.v4 .cs-table th,.v4 .cs-table td{display:block;width:auto !important;}
+  .v4 .cs-table tr{padding:14px 0;border-bottom:1px solid rgba(30,31,28,.14);}
+  .v4 .cs-table tbody tr:first-child{border-top:1px solid rgba(30,31,28,.28);}
+  .v4 .cs-table th,.v4 .cs-table td{padding:0;border:0;}
+  .v4 .cs-table tbody th{margin-bottom:6px;font-size:15.5px;}
+  .v4 .cs-table td + td{margin-top:6px;}
+  .v4 .cs-table td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;letter-spacing:.3px;color:var(--accent);}
+}
+
+.v4 .cs-steps{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px 0;max-width:var(--read);margin:24px 0 8px;counter-reset:cs;}
+.v4 .cs-steps li{display:flex;align-items:center;counter-increment:cs;}
+.v4 .cs-steps li + li::before{content:'→';padding:0 14px;color:rgba(30,31,28,.45);}
+.v4 .cs-steps span{display:inline-block;padding:10px 16px;border:1px solid rgba(30,31,28,.2);border-radius:var(--img-radius,8px);background:rgba(255,255,255,.5);font-size:14.5px;line-height:1.5;color:var(--text);}
+@media(max-width:600px){
+  .v4 .cs-steps{flex-direction:column;align-items:flex-start;gap:0;}
+  .v4 .cs-steps li{flex-direction:column;align-items:flex-start;}
+  .v4 .cs-steps li + li::before{content:'↓';padding:6px 0 6px 16px;}
+}
+
+.v4 .cs-check{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:var(--read);margin-top:4px;}
+.v4 .cs-check li{position:relative;padding-left:22px;font-family:var(--sans);font-size:16.5px;line-height:1.75;color:rgba(30,31,28,.86);}
+.v4 .cs-check li::before{content:'';position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7;}
+.v4 .cs-check b{display:block;font-size:15px;font-weight:600;color:var(--text);}
+.v4 .case-text .cs-check{margin:4px 0 16px;}
+
+.v4 .cs-more{max-width:var(--read);margin-top:36px;border-top:1px solid rgba(30,31,28,.16);border-bottom:1px solid rgba(30,31,28,.16);}
+.v4 .cs-more summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;cursor:pointer;list-style:none;font-size:16px;font-weight:500;color:var(--text);}
+.v4 .cs-more summary::-webkit-details-marker{display:none;}
+.v4 .cs-more summary::after{content:'+';font-size:20px;line-height:1;color:var(--accent);}
+.v4 .cs-more[open] summary::after{content:'−';}
+.v4 .cs-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.v4 .cs-more > div{padding:0 0 20px;}
+.v4 .cs-more .cs-source{margin-bottom:14px;}
+
+@media(max-width:768px){
+  .v4 .cs-roles > div{grid-template-columns:minmax(0,1fr);row-gap:2px;}
+  .v4 .cs-roles dd{font-size:15.5px;}
+  .v4 .cs-needs{margin-top:36px;}
+  .v4 .cs-check li{font-size:16px;}
+}
+.v4 .cs-table-wrap + .case-note{margin-top:20px;}

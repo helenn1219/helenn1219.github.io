@@ -388,6 +388,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 <link rel="stylesheet" href="../css/site-logo.css">
 <link rel="stylesheet" href="../css/site-footer.css">
 <link rel="stylesheet" href="../css/case-next.css?v=10">
+<link rel="stylesheet" href="../css/case-spec.css">
 </head>
 <body id="top" class="case-template case-lede-first mp-article puli-v3 v3-light v4">
 <a class="skip" href="#main">跳到內容</a>
@@ -465,17 +466,30 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   <div class="v4-info-cols">
     <div class="case-role">
       <h2>我的工作</h2>
-      <p>依 PM 提供的流程圖設計 LINE 前台介面，規劃前台文字與元件的呈現規則，並完成前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動。</p>
-      <p>兌換規則由客戶與 PM 定義，品牌端 CMS 介面由另一位設計師負責。我與 CMS 設計師、工程師協作，確認設定內容如何呈現在前台。</p>
+      <p>依流程圖設計 LINE 前台介面，規劃前台文字的顯示規則，並完成前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動。</p>
+      <dl class="cs-roles">
+        <div><dt>我負責</dt><dd>領券、我的折價券、選擇通路、門市與線上兌換、兌換完成與過期畫面；前台文字規則；前台切版</dd></div>
+        <div><dt>客戶與 PM</dt><dd>定義兌換規則</dd></div>
+        <div><dt>CMS 設計師</dt><dd>負責品牌端 CMS 介面；我們一起確認設定內容在前台的顯示方式</dd></div>
+        <div><dt>工程團隊</dt><dd>整合我交付的前台切版；與我確認前台顯示方式</dd></div>
+      </dl>
     </div>
     <div class="case-role v4-challenges">
       <h2>專案挑戰</h2>
       <ul class="v4-q">
-        <li><a href="#flow"><span class="v4-q-t">如何讓門市與 EC 兩種兌換方式共用前段流<span class="v4-q-tail">程<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
+        <li><a href="#flow"><span class="v4-q-t">如何把流程圖轉成門市與 EC 兩種兌換畫<span class="v4-q-tail">面<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
         <li><a href="#redeem"><span class="v4-q-t">如何讓門市人員快速辨識條碼與剩餘時<span class="v4-q-tail">間<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
         <li><a href="#build"><span class="v4-q-t">如何讓 CMS 設定的內容在前台穩定呈<span class="v4-q-tail">現<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
       </ul>
     </div>
+  </div>
+  <div class="cs-needs">
+    <h2>要解決的問題</h2>
+    <ul>
+      <li><b>兩種兌換方式</b>領券後可到實體門市或 EC 平台使用，選擇通路後要進入不同的兌換畫面。</li>
+      <li><b>門市現場出示</b>消費者在收銀台出示手機，門市人員要看清條碼與剩餘時間，並由門市人員確認兌換。</li>
+      <li><b>品牌端自訂內容</b>活動文字由品牌端在 CMS 設定，前台要在不同字數與字級下維持版面。</li>
+    </ul>
   </div>
 </div>
 </div>
@@ -486,7 +500,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <ol id="v3TocList">
       <li><a href="#flow"><b>01</b><span>兌換流程</span></a></li>
       <li><a href="#redeem"><b>02</b><span>門市兌換畫面</span></a></li>
-      <li><a href="#states"><b>03</b><span>票券狀態</span></a></li>
+      <li><a href="#states"><b>03</b><span>狀態與操作條件</span></a></li>
       <li><a href="#build"><b>04</b><span>規範、切版與確認</span></a></li>
       <li><a href="#outcome"><b>05</b><span>成果與回顧</span></a></li>
     </ol>
@@ -499,7 +513,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <h2 class="onsite-title">從共同入口銜接不同兌換通路</h2>
   </div>
   <div class="case-text">
-    <p>我依 PM 提供的流程圖設計前台介面。實體門市與 EC 的兌換方式不同，但前段流程共用：從 LINE 進入活動頁領券（是否需要填寫基本資料，依活動設定），再到「我的折價券」選擇要兌換的優惠券與通路。選擇通路後，才分成兩種兌換方式。</p>
+    <p>我依流程圖設計前台介面。流程圖中，實體門市與 EC 的兌換方式不同，但前段流程相同：從 LINE 進入活動頁領券（是否需要填寫基本資料，依活動設定），再到「我的折價券」選擇要兌換的優惠券與通路。選擇通路後，才分成兩種兌換方式。</p>
   </div>
   <div class="case-lanes-wrap">
     <span class="case-flow-label">共同流程</span>
@@ -539,7 +553,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
       <figcaption><b>EC 分支</b>顯示平台折價序號與前往平台的入口</figcaption>
     </figure>
   </div>
-  <p class="case-more">補充：<button type="button" class="zp-open" aria-haspopup="dialog" aria-controls="mpFlow">PM 提供的原始流程圖（特定活動） <span aria-hidden="true">⤢</span></button></p>
+  <p class="case-more">補充：<button type="button" class="zp-open" aria-haspopup="dialog" aria-controls="mpFlow">原始流程圖（特定活動） <span aria-hidden="true">⤢</span></button></p>
 </section>
 
 <section class="case-section" id="redeem">
@@ -596,9 +610,24 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
       </div>
     </div>
   </div>
-  <div class="case-text case-text--after">
-    <p>兌換未成功時，前台會提示重新兌換。「已領過」則是領券階段的資格提示，不屬於兌換結果。</p>
+  <h3 class="case-subhead">操作條件與狀態</h3>
+  <p class="cs-source">依原專案設計稿、文案確認稿與流程圖回顧整理，只列出有依據的狀態。</p>
+  <div class="cs-table-wrap">
+    <table class="cs-table cs-table--3">
+      <thead><tr><th scope="col">情境／條件</th><th scope="col">前台呈現</th><th scope="col">規則來源與我的工作</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">領券</th><td data-label="前台呈現">活動頁的「領取折價券」按鈕；是否需要填寫基本資料，依活動設定</td><td data-label="規則來源與我的工作">活動條件由客戶與 PM 決定；我設計活動頁與領券畫面</td></tr>
+        <tr><th scope="row">我的折價券</th><td data-label="前台呈現">可使用、已使用、已失效分頁；卡片列出產品尺寸、面額與使用時間</td><td data-label="規則來源與我的工作">卡片資訊依文案確認稿；我設計分頁與卡片</td></tr>
+        <tr><th scope="row">選擇通路</th><td data-label="前台呈現">列出兌換通路，選擇後進入門市或 EC 的兌換畫面</td><td data-label="規則來源與我的工作">依流程圖；我設計通路選擇畫面</td></tr>
+        <tr><th scope="row">門市｜開始兌換前</th><td data-label="前台呈現">確認提示：只能在所選通路的收銀處使用一次，按下「確認兌換」後立即開始 30 分鐘倒數</td><td data-label="規則來源與我的工作">規則由客戶與 PM 定義；我設計提示畫面</td></tr>
+        <tr><th scope="row">門市｜倒數中</th><td data-label="前台呈現">條碼與倒數相對放大；按鈕下方註明由門市人員點選</td><td data-label="規則來源與我的工作">30 分鐘與「由門市人員確認」是既定規則；我安排條碼、倒數與按鈕的配置</td></tr>
+        <tr><th scope="row">門市｜時間內確認</th><td data-label="前台呈現">「兌換完成」，顯示兌換日期與客服資訊</td><td data-label="規則來源與我的工作">依流程圖；我設計結果畫面</td></tr>
+        <tr><th scope="row">門市｜倒數結束</th><td data-label="前台呈現">「兌換已過期」，附客服資訊</td><td data-label="規則來源與我的工作">依流程圖；我設計結果畫面</td></tr>
+        <tr><th scope="row">EC 平台</th><td data-label="前台呈現">折價序號與前往平台的入口</td><td data-label="規則來源與我的工作">依流程圖；我設計序號畫面</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p class="case-note">「已領過」是領券階段的資格提示，不屬於兌換結果。</p>
 </section>
 
 <section class="case-section" id="build">
@@ -608,8 +637,13 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   </div>
   <div class="case-split case-split--phone mp-build-top">
     <div class="case-text">
-      <p>設計前，我先規劃可選字級、字數上限，以及換行與文字超出範圍的處理規則，讓品牌端能在既定範圍內設定內容。接著測試不同字級在前台的呈現，與 CMS 設計師討論對應設定，再以 HTML/CSS 實作確認後的文字樣式，交由工程師整合。</p>
-      <p>前台所有頁面的切版與部分 jQuery 互動由我完成。之後，我在測試環境操作領券與兌換流程，確認頁面切換，以及 CMS 設定在前台的呈現。</p>
+      <p>設計前，我先規劃可選字級、字數上限，以及換行與文字超出範圍的處理規則，讓品牌端能在既定範圍內設定內容。接著測試不同字級在前台的呈現，與 CMS 設計師討論對應設定。</p>
+      <p>實作與確認：</p>
+      <ul class="cs-check">
+        <li>前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動由我完成，再交由工程師整合。</li>
+        <li>與 CMS 設計師、工程確認各欄位在前台的顯示方式。</li>
+        <li>在測試環境操作領券與兌換流程，確認頁面切換，以及 CMS 設定在前台的呈現。</li>
+      </ul>
     </div>
     <figure class="case-figure mp-build-front" style="--r:0.5622">
       <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-2-home-w520.webp" alt="前台活動首頁：好友專屬標題、內容文字與領取折價券按鈕" width="750" height="1334" loading="lazy"></span>
@@ -626,6 +660,19 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
       <figcaption><b>CMS 活動首頁欄位</b>欄位旁註明字數，右側對照前台位置。CMS 介面由另一位設計師負責。</figcaption>
     </figure>
   </div>
+  <details class="cs-more">
+    <summary>依原專案回顧整理的確認項目</summary>
+    <div>
+      <p class="cs-source">這是現在回顧專案時整理的清單，不是當年的正式測試計畫，也不代表每一項都留有測試紀錄。</p>
+      <ul class="cs-check">
+        <li>按下「確認兌換」前，提示寫清楚只能使用一次，以及會立即開始 30 分鐘倒數。</li>
+        <li>倒數中的畫面，條碼與剩餘時間在出示時容易辨識；按鈕下方註明由門市人員點選。</li>
+        <li>30 分鐘內確認時顯示兌換完成與日期；倒數結束時顯示已過期。</li>
+        <li>選擇 EC 通路時，顯示折價序號與前往平台的入口。</li>
+        <li>CMS 可選的各字級與字數上限，在前台都依換行與超出規則呈現，版面不跑位。</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
 <section class="case-section case-section--end case-outcome" id="outcome">
@@ -634,8 +681,13 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <h2 class="onsite-title">完成多通路優惠券的前台設計與實作</h2>
   </div>
   <div class="case-text">
-    <p>專案歷時約六個月，前台與品牌端 CMS 同步交付。我完成的前台涵蓋領券、我的折價券、實體門市與 EC 兩種兌換方式，以及兌換結果畫面。</p>
+    <p>專案歷時約六個月，前台與品牌端 CMS 同步交付。</p>
   </div>
+  <dl class="cs-roles cs-roles--wide">
+    <div><dt>我的交付</dt><dd>前台所有頁面的設計：活動頁、我的折價券、選擇通路、門市兌換（確認提示、條碼與倒數）、EC 折價序號、兌換完成與已過期；前台文字規則；前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動</dd></div>
+    <div><dt>不在我的範圍</dt><dd>兌換規則（客戶與 PM）、品牌端 CMS 介面（另一位設計師）、系統整合（工程團隊）</dd></div>
+    <div><dt>成效數據</dt><dd>本案例不列使用成效數據</dd></div>
+  </dl>
   <h3 class="case-subhead">回顧</h3>
   <div class="case-text">
     <p>這次的前台設計需要同時考慮兩件事：品牌端如何在 CMS 設定內容，以及這些設定如何呈現在消費者使用的介面上。</p>
@@ -681,10 +733,10 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 
 <div class="zp" id="mpFlow" role="dialog" aria-modal="true" aria-labelledby="mpFlowTitle" hidden>
   <div class="zp-stage" tabindex="0" aria-label="圖片（放大後可用方向鍵或拖曳移動）">
-    <img data-src="../img/mamypoko-process/mamypoko-flow.jpg" alt="PM 提供的特定活動流程圖：從 LINE 加入好友、領券、是否為會員的判斷、活動頁與表單，到我的折價券、門市兌換條碼與兌換成功或過期，並標註各步驟的文案確認" width="2000" height="1117" draggable="false">
+    <img data-src="../img/mamypoko-process/mamypoko-flow.jpg" alt="特定活動的流程圖：從 LINE 加入好友、領券、是否為會員的判斷、活動頁與表單，到我的折價券、門市兌換條碼與兌換成功或過期，並標註各步驟的文案確認" width="2000" height="1117" draggable="false">
   </div>
   <div class="zp-bar">
-    <p class="zp-title" id="mpFlowTitle">PM 提供的原始流程圖（特定活動）</p>
+    <p class="zp-title" id="mpFlowTitle">原始流程圖（特定活動）</p>
     <button type="button" class="zp-zoom" aria-pressed="false" aria-label="放大到原尺寸"><span aria-hidden="true">＋</span></button>
   </div>
   <button type="button" class="zp-close" aria-label="關閉">✕</button>
