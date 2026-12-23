@@ -6,7 +6,7 @@
 <title>嬌聯滿意寶寶 LINE 優惠券前台 | Helen Hsieh</title>
 <meta name="description" content="滿意寶寶 LINE 優惠券前台：實體門市與 EC 兩種兌換分支、條碼與倒數的兌換畫面、票券狀態設計，以及前台所有頁面的 HTML/CSS 切版。">
 <meta property="og:title" content="嬌聯滿意寶寶 LINE 優惠券前台 | Helen Hsieh">
-<meta property="og:description" content="把既定的多通路兌換規則，落實為 LINE 前台的操作與票券狀態介面，並完成前台所有頁面的 HTML/CSS 切版。">
+<meta property="og:description" content="把多通路兌換規則落實為 LINE 前台的操作與票券狀態介面，並完成前台所有頁面的 HTML/CSS 切版。">
 <meta property="og:image" content="https://helenn1219.github.io/img/og/mamypoko-front.jpg">
 <link rel="canonical" href="https://helenn1219.github.io/mamypoko/">
 <link rel="alternate" hreflang="zh-Hant" href="https://helenn1219.github.io/mamypoko/">
@@ -359,29 +359,6 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   .mp-article .mp-hero .mpm-dup{display:none;}
 }
 
-.zp-open{all:unset;box-sizing:border-box;display:inline;margin-left:4px;color:var(--accent);border-bottom:1px solid transparent;cursor:pointer;transition:border-color .2s;}
-.zp-open:hover{border-bottom-color:currentColor;}
-.zp-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-.zp{position:fixed;inset:0;z-index:300;background:#F6F4EF;opacity:0;transition:opacity .2s ease;}
-.zp.open{opacity:1;}
-.zp[hidden]{display:none;}
-.zp-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:76px 24px 84px;overflow:hidden;cursor:zoom-in;}
-.zp-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-6px;}
-.zp-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none;}
-.zp.is-zoom .zp-stage{display:block;overflow:auto;cursor:grab;}
-.zp.is-zoom .zp-stage.is-dragging{cursor:grabbing;}
-.zp.is-zoom .zp-stage img{max-width:none;max-height:none;margin:0 auto;}
-.zp-bar{position:absolute;left:0;right:0;bottom:24px;display:flex;align-items:center;justify-content:center;gap:16px;pointer-events:none;}
-.zp-bar > *{pointer-events:auto;}
-.zp-title{font-size:14px;line-height:1.6;color:rgba(30,31,28,.78);}
-.zp.is-zoom .zp-title{display:flex;align-items:center;height:44px;padding:0 16px;border:1px solid rgba(30,31,28,.12);border-radius:4px;background:#F6F4EF;}
-.zp button{display:flex;align-items:center;justify-content:center;border:1px solid rgba(30,31,28,.22);background:#F6F4EF;color:var(--text);cursor:pointer;transition:border-color .2s,color .2s;}
-.zp button:hover{border-color:var(--accent);color:var(--accent);}
-.zp button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-.zp-close{position:absolute;top:24px;right:var(--page-x);width:44px;height:44px;border-radius:50%;font-size:15px;}
-.zp-zoom{width:44px;height:44px;border-radius:4px;font-size:18px;}
-@media(max-width:600px){.zp-stage{padding:68px 8px 84px;}.zp-close{top:12px;right:12px;}}
-@media(prefers-reduced-motion:reduce){.zp{transition:none;}}
 </style>
 <link rel="stylesheet" href="../css/site-brand.css">
 <link rel="stylesheet" href="../css/hero-grain.css">
@@ -389,6 +366,11 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 <link rel="stylesheet" href="../css/site-footer.css">
 <link rel="stylesheet" href="../css/case-next.css?v=10">
 <link rel="stylesheet" href="../css/case-spec.css">
+<link rel="stylesheet" href="../css/case-visual.css">
+<link rel="stylesheet" href="../css/mp-proto.css">
+<link rel="stylesheet" href="../css/mp-case.css">
+<link rel="stylesheet" href="../css/case-cx.css">
+<link rel="stylesheet" href="../css/case-cx-static.css">
 </head>
 <body id="top" class="case-template case-lede-first mp-article puli-v3 v3-light v4">
 <a class="skip" href="#main">跳到內容</a>
@@ -420,7 +402,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   <a class="v4-back" href="../index.html#works">← 返回所有專案</a>
   <h1 class="v4-title">嬌聯滿意寶寶<br>LINE 優惠券前台</h1>
   <ul class="v4-role" aria-label="負責項目"><li class="v4-chip">前台 UI/UX</li><li class="v4-chip">介面規範</li><li class="v4-chip">前台切版</li></ul>
-  <p class="v4-sub">滿意寶寶透過 LINE 發放電子折價券，消費者領券後，可以到實體門市出示條碼兌換，或前往 EC 電商平台使用。品牌端則透過 CMS 設定活動內容。</p>
+  <p class="v4-sub">滿意寶寶透過 LINE 發放電子折價券，同一張券可以到實體門市或 EC 電商平台使用。過程中有三種角色：消費者領券並出示兌換畫面、門市人員在收銀台確認、品牌端在 CMS 設定活動內容。</p>
 </header>
 
 <div class="v3-frame v4-show">
@@ -458,38 +440,21 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 <div class="v3-frame v3-intro">
 <div class="detail-body v4-info">
   <div class="detail-meta">
-    <div class="detail-meta-item"><div class="detail-meta-label">我的角色</div><div class="detail-meta-value">前台 UI/UX、介面規範、前台切版</div></div>
+    <div class="detail-meta-item"><div class="detail-meta-label">我的角色</div><div class="detail-meta-value"><span class="nb">前台 UI/UX</span>、<span class="nb">介面規範</span>、<span class="nb">前台切版</span></div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">專案期間</div><div class="detail-meta-value"><span class="nb">2020</span> · <span class="nb">約 6 個月</span></div></div>
-    <div class="detail-meta-item"><div class="detail-meta-label">使用平台</div><div class="detail-meta-value">LINE LIFF 消費者前台</div></div>
+    <div class="detail-meta-item"><div class="detail-meta-label">使用平台</div><div class="detail-meta-value">LINE LIFF <span class="nb">消費者前台</span></div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">合作對象</div><div class="detail-meta-value">客戶、PM、<span class="nb">CMS 設計師</span>、<span class="nb">工程團隊</span></div></div>
   </div>
+  <section class="cx" aria-label="設計挑戰與設計方案">
+    <div class="cx-item cx-item--c"><p class="cx-k">設計挑戰</p><h2 class="cx-h"><span class="cx-ln">如何讓同一張折價券，在不同通路、</span><span class="cx-ln">不同操作者<wbr>手上都清楚可用？</span></h2></div>
+    <div class="cx-item cx-item--s"><p class="cx-k">設計方案</p><h2 class="cx-h"><span class="cx-ln">共用領券入口，依通路分流，</span><span class="cx-ln">把兌換規則<wbr>轉成畫面與規格</span></h2></div>
+  </section>
   <div class="v4-info-cols">
     <div class="case-role">
-      <h2>我的工作</h2>
-      <p>依流程圖設計 LINE 前台介面，規劃前台文字的顯示規則，並完成前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動。</p>
-      <dl class="cs-roles">
-        <div><dt>我負責</dt><dd>領券、我的折價券、選擇通路、門市與線上兌換、兌換完成與過期畫面；前台文字規則；前台切版</dd></div>
-        <div><dt>客戶與 PM</dt><dd>定義兌換規則</dd></div>
-        <div><dt>CMS 設計師</dt><dd>負責品牌端 CMS 介面；我們一起確認設定內容在前台的顯示方式</dd></div>
-        <div><dt>工程團隊</dt><dd>整合我交付的前台切版；與我確認前台顯示方式</dd></div>
-      </dl>
+      <h2>我的角色</h2>
+      <p>負責 LINE 前台的 UI/UX：設計領券、我的折價券、選擇通路、門市與 EC 兌換，以及兌換完成與過期等畫面，把通路、使用次數與 30 分鐘倒數等兌換規則，轉成前台的提示文字與畫面配置。</p>
+      <p>也規劃前台文字的顯示規則，與 CMS 設計師一起確認品牌端設定的內容在前台如何呈現；最後完成<span class="nb">前台</span>所有頁面的 HTML/CSS 切版與<span class="nb">部分</span> jQuery 互動，交由工程團隊整合。</p>
     </div>
-    <div class="case-role v4-challenges">
-      <h2>專案挑戰</h2>
-      <ul class="v4-q">
-        <li><a href="#flow"><span class="v4-q-t">如何把流程圖轉成門市與 EC 兩種兌換畫<span class="v4-q-tail">面<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#redeem"><span class="v4-q-t">如何讓門市人員快速辨識條碼與剩餘時<span class="v4-q-tail">間<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#build"><span class="v4-q-t">如何讓 CMS 設定的內容在前台穩定呈<span class="v4-q-tail">現<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="cs-needs">
-    <h2>要解決的問題</h2>
-    <ul>
-      <li><b>兩種兌換方式</b>領券後可到實體門市或 EC 平台使用，選擇通路後要進入不同的兌換畫面。</li>
-      <li><b>門市現場出示</b>消費者在收銀台出示手機，門市人員要看清條碼與剩餘時間，並由門市人員確認兌換。</li>
-      <li><b>品牌端自訂內容</b>活動文字由品牌端在 CMS 設定，前台要在不同字數與字級下維持版面。</li>
-    </ul>
   </div>
 </div>
 </div>
@@ -510,50 +475,182 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 <section class="case-section case-section--tight" id="flow">
   <div class="case-head">
     <span class="detail-tag"><i class="detail-tag-dot"></i>01 · FLOW</span>
-    <h2 class="onsite-title">從共同入口銜接不同兌換通路</h2>
+    <h2 class="onsite-title">讓兩種兌換通路共用領券入口</h2>
   </div>
   <div class="case-text">
-    <p>我依流程圖設計前台介面。流程圖中，實體門市與 EC 的兌換方式不同，但前段流程相同：從 LINE 進入活動頁領券（是否需要填寫基本資料，依活動設定），再到「我的折價券」選擇要兌換的優惠券與通路。選擇通路後，才分成兩種兌換方式。</p>
+    <p>兌換的順序是：從 LINE 進入活動頁領券，到「我的折價券」挑選要用的券，再選擇兌換通路。前段所有通路都一樣，選擇通路之後才分成實體門市與 EC 電商兩條路。</p>
+    <p>我負責把這個順序轉成畫面。兩條路的使用情境不同：門市的兌換畫面要交給收銀台的門市人員看，電商只需要一組能複製的序號。因此門市分支以條碼與倒數為主，電商分支以序號和前往平台的入口為主；通路選擇做成蓋在票券列表上的清單，選定後直接進入對應的畫面。</p>
+    <p>流程中的例外也畫成畫面：非活動發送對象會在活動首頁看到資格說明與綁定方式；基本資料頁則依每檔活動的設定決定是否出現。</p>
   </div>
-  <div class="case-lanes-wrap">
-    <span class="case-flow-label">共同流程</span>
-    <ol class="case-flow" aria-label="共同流程">
-      <li><span class="case-flow-step">從 LINE 進入</span></li>
-      <li><span class="case-flow-step">活動頁領券</span></li>
-      <li><span class="case-flow-step">我的折價券</span></li>
-      <li><span class="case-flow-step">選擇兌換通路</span></li>
-    </ol>
-    <span class="case-flow-label case-flow-label--fork">依選擇的通路，擇一進行</span>
-    <div class="case-lanes">
-      <div class="case-lane">
-        <h3>實體門市</h3>
-        <ol>
-          <li>確認兌換提示：按下後開始 30 分鐘倒數</li>
-          <li>出示條碼與倒數</li>
-          <li>門市人員點選「確認兌換」</li>
-        </ol>
-        <p>30 分鐘內完成兌換，顯示「兌換完成」；逾時則顯示「已過期」。</p>
-      </div>
-      <div class="case-lane">
-        <h3>EC 電商</h3>
-        <ol>
-          <li>顯示該平台的折價序號</li>
-          <li>提供前往平台的入口</li>
-        </ol>
-      </div>
+  <figure class="mp-board">
+    <div class="mp-board-canvas">
+<svg class="mp-board-svg mp-board-svg--wide" viewBox="0 0 900 772" role="img" aria-labelledby="mpbWT mpbWD" xmlns="http://www.w3.org/2000/svg">
+<title id="mpbWT">滿意寶寶兌換流程圖</title>
+<desc id="mpbWD">共同流程：01 活動首頁，從 LINE 進入，點「領取折價券」；02 基本資料，依活動設定出現；03 我的折價券，依可使用、已使用、已失效分頁，點「立即兌換」；04 選擇兌換通路，選擇後按「下一步」。例外：非活動發送對象在活動首頁看到資格提示，顯示資格說明與綁定方式。選擇 EC：B1 折價序號，可複製序號，點「立即登入」前往電商平台輸入序號使用。選擇實體門市：A1 確認提示，說明使用限制與倒數，按「取消」回到 03 我的折價券；按「確認兌換」進入 A2 兌換中，倒數 30 分鐘並出示條碼；30 分鐘內門市人員確認則兌換完成，顯示兌換日期；倒數結束則已過期。</desc>
+<defs>
+<pattern id="mpbWG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="mpbWS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="mpbWC" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".07" ry=".04"/></clipPath>
+<marker id="mpbWA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="900" height="772" fill="url(#mpbWG)"/>
+<rect x="14" y="14" width="694" height="304" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">共同流程<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">所有通路相同</tspan></text>
+<rect x="724" y="14" width="162" height="404" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="740" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">EC 電商</text>
+<g transform="translate(0 16)">
+<text x="34" y="62" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">01</tspan> 活動首頁</text>
+<g transform="translate(34 74)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-mockup/mamypoko-2-home-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="34" y="276" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">從 LINE 進入</text>
+<text x="208" y="62" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">02</tspan> 基本資料</text>
+<g transform="translate(208 74)"><rect x="-6" y="-6" width="112" height="190" rx="11" fill="none" stroke="#7E5A1C" stroke-opacity=".6" stroke-dasharray="4 4"/><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-visual/mv-form-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="208" y="276" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依活動設定出現</text>
+<text x="382" y="62" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">03</tspan> 我的折價券</text>
+<g transform="translate(382 74)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="382" y="276" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可使用／已使用／已失效</text>
+<text x="556" y="62" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">04</tspan> 選擇兌換通路</text>
+<g transform="translate(556 74)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-mockup/mamypoko-5-channels-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="556" y="276" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">選擇後按「下一步」</text>
+<path d="M138 163 H202" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="171.0" y="153" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">領取折價券</text>
+<path d="M312 163 H376" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="345.0" y="153" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">下一步</text>
+<path d="M486 163 H550" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="519.0" y="153" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">立即兌換</text>
+<text x="755" y="62" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">B1</tspan> 折價序號</text>
+<g transform="translate(755 74)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-mockup/mamypoko-6-shopee-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="755" y="276" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可複製序號</text>
+<path d="M660 163 H749" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="706" y="153" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">選擇 EC</text>
+<path d="M805 286 V328" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="813" y="313" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">立即登入</text>
+<rect x="740" y="334" width="130" height="54" rx="8" fill="#fff" fill-opacity=".5" stroke="#1E1F1C" stroke-opacity=".42" stroke-dasharray="4 4"/>
+<text x="805.0" y="356.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">在電商平台</text>
+<text x="805.0" y="375.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">輸入序號使用</text>
+<rect x="14" y="322" width="272" height="186" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="346" font-size="13" font-weight="600" fill="#7E5A1C" text-anchor="start">例外</text>
+<path d="M84 286 V368" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#mpbWA)"/>
+<text x="94" y="346" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">非活動發送對象</text>
+<g transform="translate(51 372)"><rect width="66" height="117" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-visual/mv-ineligible-w520.webp" width="66" height="117" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="65" height="116" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="134" y="398" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">資格提示</text>
+<text x="134" y="420" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">顯示資格說明</text>
+<text x="134" y="440" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">與綁定方式</text>
+<rect x="302" y="420" width="584" height="322" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="340" y="445" font-size="14.5" font-weight="600" fill="#1E1F1C">實體門市</text>
+<path d="M606 286 V400 H472 V490" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="540" y="392" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">選擇實體門市</text>
+<path d="M380 552 H322 V200 H376" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#mpbWA)"/>
+<text x="330" y="372" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">取消</text>
+<text x="382" y="484" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">A1</tspan> 確認提示</text>
+<g transform="translate(382 496)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-visual/mv-confirm-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="556" y="484" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">A2</tspan> 兌換中</text>
+<g transform="translate(556 496)"><rect width="100" height="178" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-mockup/mamypoko-7-redeem-w520.webp" width="100" height="178" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="99" height="177" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="382" y="698" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">說明使用限制與倒數</text>
+<text x="556" y="698" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">倒數 30 分鐘</text>
+<text x="556" y="716" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">出示條碼給門市人員</text>
+<path d="M486 585 H550" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<text x="518" y="575" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">確認兌換</text>
+<path d="M656 585 H678" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M678 547.0 V671.0" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M678 547.0 H688" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<path d="M678 671.0 H688" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbWA)"/>
+<g transform="translate(694 492)"><rect width="62" height="110" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-visual/mv-success-w520.webp" width="62" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="61" height="109" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<g transform="translate(694 616)"><rect width="62" height="110" rx="7" fill="#fff" filter="url(#mpbWS)"/><image href="../img/mamypoko-visual/mv-expired-w520.webp" width="62" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbWC)"/><rect x=".5" y=".5" width="61" height="109" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="768" y="508" font-size="13" font-weight="600" fill="#7E5A1C" text-anchor="start">30 分鐘內</text>
+<text x="768" y="526" font-size="13" font-weight="600" fill="#7E5A1C" text-anchor="start">門市人員確認</text>
+<text x="768" y="549" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">兌換完成</text>
+<text x="768" y="570" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">顯示兌換日期</text>
+<text x="768" y="640" font-size="13" font-weight="600" fill="#7E5A1C" text-anchor="start">倒數結束</text>
+<text x="768" y="663" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">已過期</text>
+<text x="768" y="684" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">告知本券已過期</text>
+</g>
+</svg>
+<svg class="mp-board-svg mp-board-svg--narrow" viewBox="0 0 360 1834" role="img" aria-labelledby="mpbNT mpbND" xmlns="http://www.w3.org/2000/svg">
+<title id="mpbNT">滿意寶寶兌換流程圖（直式）</title>
+<desc id="mpbND">共同流程：01 活動首頁，從 LINE 進入，點「領取折價券」；02 基本資料，依活動設定出現；03 我的折價券，依可使用、已使用、已失效分頁，點「立即兌換」；04 選擇兌換通路，選擇後按「下一步」。例外：非活動發送對象在活動首頁看到資格提示，顯示資格說明與綁定方式。選擇 EC：B1 折價序號，可複製序號，點「立即登入」前往電商平台輸入序號使用。選擇實體門市：A1 確認提示，說明使用限制與倒數，按「取消」回到 03 我的折價券；按「確認兌換」進入 A2 兌換中，倒數 30 分鐘並出示條碼；30 分鐘內門市人員確認則兌換完成，顯示兌換日期；倒數結束則已過期。</desc>
+<defs>
+<pattern id="mpbNG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="mpbNS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="mpbNC" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".07" ry=".04"/></clipPath>
+<marker id="mpbNA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="360" height="1834" fill="url(#mpbNG)"/>
+<rect x="24" y="14" width="316" height="770" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">共同流程<tspan dx="10" font-size="12.5" font-weight="400" fill-opacity=".7">所有通路相同</tspan></text>
+<g transform="translate(40 70)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-mockup/mamypoko-2-home-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="88" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">01</tspan> 活動首頁</text>
+<text x="126" y="110" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">從 LINE 進入</text>
+<g transform="translate(40 258)"><rect x="-6" y="-6" width="84" height="140" rx="11" fill="none" stroke="#7E5A1C" stroke-opacity=".6" stroke-dasharray="4 4"/><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-visual/mv-form-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="276" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">02</tspan> 基本資料</text>
+<text x="126" y="298" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依活動設定出現</text>
+<g transform="translate(40 446)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="464" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">03</tspan> 我的折價券</text>
+<text x="126" y="486" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可使用／已使用／</text>
+<text x="126" y="505" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">已失效分頁</text>
+<g transform="translate(40 634)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-mockup/mamypoko-5-channels-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="652" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">04</tspan> 選擇兌換通路</text>
+<text x="126" y="674" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">選擇後按「下一步」</text>
+<path d="M76.0 206 V250" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="233.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">領取折價券</text>
+<path d="M76.0 394 V438" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="421.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">下一步</text>
+<path d="M76.0 582 V626" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="609.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">立即兌換</text>
+<path d="M118 150 H120" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#mpbNA)"/>
+<g transform="translate(126 130)"><rect width="36" height="64" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-visual/mv-ineligible-w520.webp" width="36" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="35" height="63" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="174" y="142" font-size="12.5" font-weight="600" fill="#7E5A1C" text-anchor="start">例外：非活動發送對象</text>
+<text x="174" y="163" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">資格提示</text>
+<text x="174" y="182" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">顯示資格說明與綁定方式</text>
+<path d="M76.0 770 V810" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M76.0 810 H351 " fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<text x="343" y="802" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="end">選擇實體門市</text>
+<path d="M76.0 810 V854" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="840" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">選擇 EC</text>
+<rect x="24" y="858" width="306" height="312" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="883" font-size="14.5" font-weight="600" fill="#1E1F1C">EC 電商</text>
+<g transform="translate(40 914)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-mockup/mamypoko-6-shopee-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="932" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">B1</tspan> 折價序號</text>
+<text x="126" y="954" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可複製序號</text>
+<path d="M76.0 1050 V1092" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="1076" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">立即登入</text>
+<rect x="40" y="1098" width="176" height="52" rx="8" fill="#fff" fill-opacity=".5" stroke="#1E1F1C" stroke-opacity=".42" stroke-dasharray="4 4"/>
+<text x="128.0" y="1119.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">在電商平台</text>
+<text x="128.0" y="1138.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">輸入序號使用</text>
+<path d="M351 810 V1192 H76.0 V1210" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<rect x="24" y="1214" width="316" height="606" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="1239" font-size="14.5" font-weight="600" fill="#1E1F1C">實體門市</text>
+<g transform="translate(40 1270)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-visual/mv-confirm-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="1288" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">A1</tspan> 確認提示</text>
+<text x="126" y="1310" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">說明使用限制與倒數</text>
+<text x="126" y="1329" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">按「取消」回到 03</text>
+<path d="M76.0 1406 V1450" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="88.0" y="1433.0" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">確認兌換</text>
+<path d="M36 1334.0 H12 V510.0 H34" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#mpbNA)"/>
+<g transform="translate(40 1458)"><rect width="72" height="128" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-mockup/mamypoko-7-redeem-w520.webp" width="72" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="71" height="127" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="1476" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#7E5A1C">A2</tspan> 兌換中</text>
+<text x="126" y="1498" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">倒數 30 分鐘</text>
+<text x="126" y="1517" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">出示條碼給門市人員</text>
+<path d="M76.0 1594 V1608" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M76.0 1608 H238" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M76.0 1608 V1652" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<path d="M238 1608 V1652" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#mpbNA)"/>
+<text x="86.0" y="1628" font-size="12.5" font-weight="600" fill="#7E5A1C" text-anchor="start">30 分鐘內</text>
+<text x="86.0" y="1645" font-size="12.5" font-weight="600" fill="#7E5A1C" text-anchor="start">門市人員確認</text>
+<text x="248" y="1636" font-size="12.5" font-weight="600" fill="#7E5A1C" text-anchor="start">倒數結束</text>
+<g transform="translate(49.0 1660)"><rect width="54" height="96" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-visual/mv-success-w520.webp" width="54" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="53" height="95" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<g transform="translate(211.0 1660)"><rect width="54" height="96" rx="7" fill="#fff" filter="url(#mpbNS)"/><image href="../img/mamypoko-visual/mv-expired-w520.webp" width="54" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mpbNC)"/><rect x=".5" y=".5" width="53" height="95" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="49.0" y="1780" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">兌換完成</text>
+<text x="49.0" y="1800" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">顯示兌換日期</text>
+<text x="211.0" y="1780" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">已過期</text>
+<text x="211.0" y="1800" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">告知本券已過期</text>
+</svg>
+      <button type="button" class="mp-board-open" aria-haspopup="dialog" aria-controls="mpBoardZoom">放大檢視 <span aria-hidden="true">⤢</span></button>
     </div>
-  </div>
-  <div class="case-row case-row--phones2 case-media">
-    <figure class="case-figure" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-5-channels-w520.webp" alt="選擇兌換通路畫面，列出丁丁藥局、啄木鳥、佑全等實體門市" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>選擇兌換通路</b>共同流程的最後一步</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-6-shopee-w520.webp" alt="EC 分支：蝦皮拍賣折價序號與前往平台的按鈕" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>EC 分支</b>顯示平台折價序號與前往平台的入口</figcaption>
-    </figure>
-  </div>
-  <p class="case-more">補充：<button type="button" class="zp-open" aria-haspopup="dialog" aria-controls="mpFlow">原始流程圖（特定活動） <span aria-hidden="true">⤢</span></button></p>
+  </figure>
+  <dialog class="mp-zoom" id="mpBoardZoom" aria-label="兌換流程圖（放大檢視）">
+    <div class="mp-zoom-stage" tabindex="0" aria-label="放大的流程圖，可捲動檢視"></div>
+    <button type="button" class="mp-zoom-close" aria-label="關閉">✕</button>
+  </dialog>
 </section>
 
 <section class="case-section" id="redeem">
@@ -561,23 +658,60 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <span class="detail-tag"><i class="detail-tag-dot"></i>02 · REDEMPTION</span>
     <h2 class="onsite-title">讓門市人員快速辨識兌換資訊</h2>
   </div>
+  <div class="mp-split">
+    <div class="mp-split-text">
+      <div class="case-text">
+        <p>在門市，兌換畫面是給門市人員看的。消費者把手機遞到收銀台，門市人員要核對通路、掃描條碼、確認還剩多少時間，最後由門市人員按下「確認兌換」。每張券只能在所選通路使用一次、倒數 30 分鐘、由門市人員確認；我負責把這些規則轉成畫面的層級與配置。</p>
+      </div>
+      <figure class="mp-closeup">
+        <div class="mp-cu">
+          <img src="../img/mamypoko-visual/mv-redeem-closeup.webp" width="526" height="804" alt="原設計稿局部：兌換中畫面，由上而下為通路名稱、商品與面額、使用時間、倒數 30 分鐘的剩餘時間 29:54、條碼，以及下方註明由門市人員點選的確認兌換按鈕" loading="lazy" decoding="async">
+          <ul>
+            <li style="--y:15.5%;--x:.76"><b>通路名稱放在最上方</b>門市人員先核對是不是自家通路</li>
+            <li style="--y:49.8%;--x:.75"><b>剩餘時間放大</b>出示時一眼就能看到</li>
+            <li style="--y:66%;--x:.84"><b>條碼接近卡片寬</b>方便收銀台掃描</li>
+            <li style="--y:87%;--x:.77"><b>按鈕註明「由門市人員點選」</b>提醒消費者交給門市人員操作</li>
+          </ul>
+        </div>
+        <figcaption>原專案設計稿局部：兌換中畫面</figcaption>
+      </figure>
+    </div>
+    <figure class="mp-proto">
+      <div data-mpp data-standalone="prototype/"></div>
+    </figure>
+  </div>
   <div class="case-text">
-    <p>消費者在門市出示手機時，需要讓門市人員辨識條碼與剩餘兌換時間。我將條碼與倒數相對放大，並安排按鈕與提示文字的位置，讓介面符合既定的「由門市人員確認兌換」操作要求。</p>
+    <p>倒數開始後就要在 30 分鐘內完成兌換，所以開始前有一道確認提示。我把使用限制寫成粗體，把「按下後會立即開始倒數，有效時間 30 分鐘」用紅字標出，再問一次是否現在使用；按「取消」會回到我的折價券，倒數尚未開始。</p>
   </div>
-  <div class="case-row case-row--phones2 mp-row-phones3 case-media">
-    <figure class="case-figure" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" alt="我的折價券：可使用、已使用、已失效分頁與折價券卡片的立即兌換按鈕" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>我的折價券</b>選擇要兌換的優惠券</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-7a-confirm.jpg" alt="開始兌換前的確認提示：折價券只能於丁丁藥局實體通路收銀處使用一次，按確認兌換後會立即開始倒數，有效時間為 30 分鐘" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>開始兌換前的確認提示</b>說明按下「確認兌換」後會立即開始倒數</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-7-redeem-w520.webp" alt="實體門市兌換中畫面：丁丁藥局、倒數 29:54、條碼與確認兌換按鈕" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>兌換中</b>條碼與倒數相對放大；按鈕下方註明由門市人員點選</figcaption>
-    </figure>
-  </div>
+  <figure class="mp-closeup">
+    <div class="mp-cu mp-cu--both">
+      <img src="../img/mamypoko-visual/mv-confirm-closeup.webp" width="670" height="614" alt="原設計稿局部：開始兌換前的確認提示，粗體寫著折價券只能於丁丁藥局實體通路收銀處使用一次，紅字寫著按確認兌換後會立即開始倒數、有效時間為 30 分鐘，下方詢問確認現在使用折價券，並有確認兌換與取消兩個按鈕" loading="lazy" decoding="async">
+      <ul>
+        <li class="is-l" style="--y:28.5%;--x:.12"><b>使用限制寫成粗體</b>限所選通路收銀處使用一次</li>
+        <li style="--y:50.5%;--x:.9"><b>倒數提醒用紅字</b>按下後立即開始 30 分鐘倒數</li>
+        <li class="is-l" style="--y:84.7%;--x:.12"><b>確認兌換</b>開始倒數，進入兌換中</li>
+        <li style="--y:84.7%;--x:.88"><b>取消</b>回到我的折價券，尚未倒數</li>
+      </ul>
+    </div>
+    <figcaption>原專案設計稿局部：開始兌換前的確認提示</figcaption>
+  </figure>
+  <details class="cs-more">
+    <summary>互動規格：確認兌換與 30 分鐘倒數</summary>
+    <div class="cv-spec">
+      <p class="cs-source">依原始流程圖、設計稿與文案確認稿回顧整理；標示「待確認」的項目尚未查證。</p>
+    <dl class="cs-roles cs-roles--wide">
+      <div><dt>目的</dt><dd>開始倒數前，讓消費者確認通路與時間限制；倒數中，讓門市人員看清通路、條碼與剩餘時間。</dd></div>
+      <div><dt>前置條件</dt><dd>票券位於「可使用」；消費者已選擇實體門市通路。</dd></div>
+      <div><dt>觸發</dt><dd>在確認提示按「確認兌換」。</dd></div>
+      <div><dt>系統行為</dt><dd>立即開始 30 分鐘倒數，顯示通路、條碼與剩餘時間；按鈕改為由門市人員點選的「確認兌換」。</dd></div>
+      <div><dt>結果</dt><dd><ol><li>30 分鐘內，門市人員按「確認兌換」：顯示「兌換完成」與兌換日期。</li><li>倒數結束：顯示「兌換已過期」。</li><li>在確認提示按「取消」：回到我的折價券。</li></ol></dd></div>
+      <div><dt>商業規則</dt><dd>每張券限所選通路使用一次、倒數 30 分鐘、由門市人員確認。我負責把規則轉成提示文字層級與畫面配置。</dd></div>
+      <div><dt>例外情境<span class="cv-tag cv-tag--tbd">待確認</span></dt><dd>倒數中關閉視窗或離開 LINE 後再進入時的畫面；網路中斷時門市確認的結果；倒數結束當下按下確認的判定。</dd></div>
+      <div><dt>驗收條件<span class="cv-tag cv-tag--line">回顧整理</span></dt><dd><ol><li>按「確認兌換」前，提示寫清楚使用一次與 30 分鐘倒數。</li><li>倒數中，條碼與剩餘時間在出示時容易辨識；按鈕下方註明由門市人員點選。</li></ol></dd></div>
+      <div><dt>確認方式</dt><dd>在測試環境操作領券與兌換流程，確認頁面切換與結果畫面。</dd></div>
+    </dl>
+    </div>
+  </details>
 </section>
 
 <section class="case-section" id="states">
@@ -586,48 +720,37 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <h2 class="onsite-title">讓票券狀態與兌換結果清楚可辨</h2>
   </div>
   <div class="case-text">
-    <p>「我的折價券」是票券管理入口，以可使用、已使用、已失效分頁。兌換結果則以提示畫面呈現：完成兌換時顯示兌換日期，逾時則顯示本券已過期，兩者都附上客服時間與電話。兌換中的畫面見 02。</p>
+    <p>兌換規則牽涉三件事：使用者或門市人員的操作、畫面呈現的狀態，以及票券在「我的折價券」中的分類。下圖把三者分開標示，說明每個畫面在什麼條件下切換。</p>
   </div>
-  <div class="mp-states case-media">
-    <div class="mp-states-group mp-states-group--entry">
-      <span class="case-flow-label">管理入口</span>
-      <figure class="case-figure">
-        <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" alt="我的折價券：可使用、已使用、已失效分頁" width="750" height="1334" loading="lazy"></span>
-        <figcaption><b>我的折價券</b>可使用／已使用／已失效分頁</figcaption>
+  <figure class="cv mv-sm" aria-label="門市兌換的票券狀態圖">
+    <p class="cv-sr">狀態說明：我的折價券（可使用）選擇實體門市後出現確認提示；在確認提示按確認兌換進入兌換中並開始 30 分鐘倒數，按取消回到我的折價券。兌換中，30 分鐘內門市人員按確認兌換，顯示兌換完成，票券歸入已使用；倒數結束顯示已過期，票券歸入已失效。分頁歸類依介面推論，後台狀態值待確認。</p>
+    <figure class="mv-node" style="grid-column:1;grid-row:1">
+      <span class="cv-shot"><img src="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" alt="我的折價券：可使用分頁中的折價券卡片" width="520" height="925" loading="lazy" decoding="async"></span>
+      <figcaption><b>我的折價券</b><span class="mv-data">可使用</span></figcaption>
+    </figure>
+    <div class="mv-ev" style="grid-column:2;grid-row:1"><span>立即兌換<small>選擇實體門市</small></span></div>
+    <figure class="mv-node" style="grid-column:3;grid-row:1">
+      <span class="cv-shot"><img src="../img/mamypoko-visual/mv-confirm-w520.webp" alt="確認提示畫面" width="520" height="925" loading="lazy" decoding="async"></span>
+      <figcaption><b>確認提示</b></figcaption>
+    </figure>
+    <div class="mv-ev" style="grid-column:4;grid-row:1"><span>消費者按<br>確認兌換<small>倒數開始</small></span></div>
+    <figure class="mv-node" style="grid-column:5;grid-row:1">
+      <span class="cv-shot"><img src="../img/mamypoko-mockup/mamypoko-7-redeem-w520.webp" alt="兌換中：倒數與條碼" width="520" height="925" loading="lazy" decoding="async"></span>
+      <figcaption><b>兌換中</b>30 分鐘倒數</figcaption>
+    </figure>
+    <div class="mv-ev" style="grid-column:6;grid-row:1"><span>二擇一</span></div>
+    <div class="mv-sm-out" style="grid-column:7;grid-row:1">
+      <figure class="mv-node">
+        <span class="cv-shot"><img src="../img/mamypoko-visual/mv-success-w520.webp" alt="兌換完成提示" width="520" height="925" loading="lazy" decoding="async"></span>
+        <figcaption><i>30 分鐘內，<span class="nb">門市人員</span><span class="nb">按確認兌換</span></i><b>兌換完成</b><span class="mv-data">已使用</span></figcaption>
+      </figure>
+      <figure class="mv-node">
+        <span class="cv-shot"><img src="../img/mamypoko-visual/mv-expired-w520.webp" alt="兌換已過期提示" width="520" height="925" loading="lazy" decoding="async"></span>
+        <figcaption><i>倒數結束</i><b>已過期</b><span class="mv-data">已失效</span></figcaption>
       </figure>
     </div>
-    <div class="mp-states-group mp-states-group--results">
-      <span class="case-flow-label">兌換結果</span>
-      <div class="mp-states-pair">
-        <figure class="case-figure">
-          <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-8-success.jpg" alt="兌換完成提示，顯示兌換日期與客服資訊" width="750" height="1334" loading="lazy"></span>
-          <figcaption><b>兌換完成</b>顯示兌換日期</figcaption>
-        </figure>
-        <figure class="case-figure">
-          <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-9-expired.jpg" alt="兌換已過期提示：本電子兌換券已過期" width="750" height="1334" loading="lazy"></span>
-          <figcaption><b>已過期</b>告知本券已過期</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-  <h3 class="case-subhead">操作條件與狀態</h3>
-  <p class="cs-source">依原專案設計稿、文案確認稿與流程圖回顧整理，只列出有依據的狀態。</p>
-  <div class="cs-table-wrap">
-    <table class="cs-table cs-table--3">
-      <thead><tr><th scope="col">情境／條件</th><th scope="col">前台呈現</th><th scope="col">規則來源與我的工作</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">領券</th><td data-label="前台呈現">活動頁的「領取折價券」按鈕；是否需要填寫基本資料，依活動設定</td><td data-label="規則來源與我的工作">活動條件由客戶與 PM 決定；我設計活動頁與領券畫面</td></tr>
-        <tr><th scope="row">我的折價券</th><td data-label="前台呈現">可使用、已使用、已失效分頁；卡片列出產品尺寸、面額與使用時間</td><td data-label="規則來源與我的工作">卡片資訊依文案確認稿；我設計分頁與卡片</td></tr>
-        <tr><th scope="row">選擇通路</th><td data-label="前台呈現">列出兌換通路，選擇後進入門市或 EC 的兌換畫面</td><td data-label="規則來源與我的工作">依流程圖；我設計通路選擇畫面</td></tr>
-        <tr><th scope="row">門市｜開始兌換前</th><td data-label="前台呈現">確認提示：只能在所選通路的收銀處使用一次，按下「確認兌換」後立即開始 30 分鐘倒數</td><td data-label="規則來源與我的工作">規則由客戶與 PM 定義；我設計提示畫面</td></tr>
-        <tr><th scope="row">門市｜倒數中</th><td data-label="前台呈現">條碼與倒數相對放大；按鈕下方註明由門市人員點選</td><td data-label="規則來源與我的工作">30 分鐘與「由門市人員確認」是既定規則；我安排條碼、倒數與按鈕的配置</td></tr>
-        <tr><th scope="row">門市｜時間內確認</th><td data-label="前台呈現">「兌換完成」，顯示兌換日期與客服資訊</td><td data-label="規則來源與我的工作">依流程圖；我設計結果畫面</td></tr>
-        <tr><th scope="row">門市｜倒數結束</th><td data-label="前台呈現">「兌換已過期」，附客服資訊</td><td data-label="規則來源與我的工作">依流程圖；我設計結果畫面</td></tr>
-        <tr><th scope="row">EC 平台</th><td data-label="前台呈現">折價序號與前往平台的入口</td><td data-label="規則來源與我的工作">依流程圖；我設計序號畫面</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="case-note">「已領過」是領券階段的資格提示，不屬於兌換結果。</p>
+    <p class="mv-back" style="grid-column:1 / 4;grid-row:2">在確認提示按「取消」：回到我的折價券（尚未開始倒數）</p>
+  </figure>
 </section>
 
 <section class="case-section" id="build">
@@ -637,7 +760,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   </div>
   <div class="case-split case-split--phone mp-build-top">
     <div class="case-text">
-      <p>設計前，我先規劃可選字級、字數上限，以及換行與文字超出範圍的處理規則，讓品牌端能在既定範圍內設定內容。接著測試不同字級在前台的呈現，與 CMS 設計師討論對應設定。</p>
+      <p>每一檔活動的視覺與文字都由品牌端在 CMS 設定，字數和字級每次都可能不同。設計前，我先規劃可選的字級組合、各欄位的字數上限，以及換行與文字超出範圍的處理方式，讓品牌端在這個範圍內設定時，前台版面維持穩定。接著測試不同字級在前台的呈現，與 CMS 設計師討論對應設定。</p>
       <p>實作與確認：</p>
       <ul class="cs-check">
         <li>前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動由我完成，再交由工程師整合。</li>
@@ -646,30 +769,47 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
       </ul>
     </div>
     <figure class="case-figure mp-build-front" style="--r:0.5622">
-      <span class="fig-media"><img src="../img/mamypoko-mockup/mamypoko-2-home-w520.webp" alt="前台活動首頁：好友專屬標題、內容文字與領取折價券按鈕" width="750" height="1334" loading="lazy"></span>
-      <figcaption><b>前台活動首頁</b>內容文字與按鈕依設定呈現</figcaption>
+      <span class="fig-media cv cv-shot" style="margin:0"><img src="../img/mamypoko-mockup/mamypoko-2-home-w520.webp" alt="前台活動首頁：好友專屬標題、內容文字、活動辦法與使用細則連結、領取折價券按鈕" width="750" height="1334" loading="lazy"><i class="cv-hot" style="left:9%;top:5.5%;width:82%;height:16%" aria-hidden="true"><b class="cv-n">1</b></i><i class="cv-hot" style="left:8.5%;top:29.5%;width:83%;height:32%" aria-hidden="true"><b class="cv-n">2</b></i><i class="cv-hot" style="left:26.5%;top:73.6%;width:47%;height:7.4%" aria-hidden="true"><b class="cv-n">3</b></i><i class="cv-hot" style="left:41%;top:63.6%;width:18%;height:3.6%" aria-hidden="true"><b class="cv-n">4</b></i><i class="cv-hot cv-hot--r" style="left:25.5%;top:67.5%;width:49%;height:3.8%" aria-hidden="true"><b class="cv-n">5</b></i></span>
+      <figcaption><b>前台活動首頁</b>編號對應下方 CMS 欄位編號</figcaption>
     </figure>
   </div>
-  <div class="case-row mp-build-cms case-media">
-    <figure class="case-figure" style="--r:1.3534">
-      <span class="fig-media"><img src="../img/mamypoko-process/mamypoko-cms-type.jpg" alt="CMS 文字樣式選擇：標題、副標題、內容、按鈕文字各有兩個字級選項與色號欄位" width="720" height="532" loading="lazy"></span>
-      <figcaption><b>CMS 文字樣式選擇</b>各類文字提供預設字級選項。CMS 介面由另一位設計師負責。</figcaption>
+  <h3 class="case-subhead">CMS 欄位與前台呈現的對應</h3>
+  <div class="cv mp-map">
+    <p class="cs-source">CMS 介面由另一位設計師負責；我負責前台呈現、文字規則與切版。編號對應上方前台活動首頁。</p>
+    <table class="cv-map">
+      <caption class="cv-sr">CMS 欄位與前台呈現對應表</caption>
+      <thead><tr><th scope="col">編號</th><th scope="col">CMS 欄位與限制</th><th scope="col">前台呈現</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><i class="cv-n">1</i></th><td><b>視覺底圖</b>建議 750×1206 px、小於 100 KB</td><td data-label="前台呈現">活動頁背景與標題圖像</td></tr>
+        <tr><th scope="row"><i class="cv-n">2</i></th><td><b>內容文字</b>最佳字數 30 個全形字內</td><td data-label="前台呈現">置中顯示於白色內容框</td></tr>
+        <tr><th scope="row"><i class="cv-n">3</i></th><td><b>按鈕標題</b>最佳字數 5 個中文字內</td><td data-label="前台呈現">顯示於領券按鈕</td></tr>
+        <tr><th scope="row"><i class="cv-n">4</i></th><td><b>活動辦法連結</b>開關</td><td data-label="前台呈現">關閉時，前台不顯示這行文字</td></tr>
+        <tr><th scope="row"><i class="cv-n">5</i></th><td><b>使用細則連結</b>開關</td><td data-label="前台呈現">關閉時，前台不顯示這行文字</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cv mv-type">
+    <figure>
+      <span class="cv-shot cv-phone"><img src="../img/mamypoko-visual/mv-module-info-w520.webp" alt="前台文字模組示意：活動說明頁上標示標題、副標題、兌換期限內容、兌換方法內容與按鈕標題的位置" width="520" height="925" loading="lazy" decoding="async"></span>
     </figure>
-    <figure class="case-figure" style="--r:1.3387">
-      <span class="fig-media"><img src="../img/mamypoko-process/mamypoko-cms-home-fields.jpg" alt="CMS 活動首頁欄位：內容文字與按鈕標題旁註明最佳字數，右側為前台欄位示意圖" width="1000" height="747" loading="lazy"></span>
-      <figcaption><b>CMS 活動首頁欄位</b>欄位旁註明字數，右側對照前台位置。CMS 介面由另一位設計師負責。</figcaption>
+    <figure class="mp-type">
+      <dl>
+        <div><dt>標題</dt><dd><span class="t19 t-b">活動標題<small>19 px</small></span><span class="t21 t-b">活動標題<small>21 px</small></span></dd></div>
+        <div><dt>副標題</dt><dd><span class="t15 t-b">兌換期限<small>15 px</small></span><span class="t17 t-b">兌換期限<small>17 px</small></span></dd></div>
+        <div><dt>內容</dt><dd><span class="t14">活動內容文字<small>14 px</small></span><span class="t16">活動內容文字<small>16 px</small></span></dd></div>
+        <div><dt>按鈕標題</dt><dd><span class="t20 t-b">領取折價券<small>20 px</small></span><span class="t22 t-b">領取折價券<small>22 px</small></span></dd></div>
+      </dl>
+      <figcaption>左為原專案的文字模組標示稿；右為依原規則重製的字級示意，每類文字可選兩種字級，另可填入色號。</figcaption>
     </figure>
   </div>
   <details class="cs-more">
     <summary>依原專案回顧整理的確認項目</summary>
     <div>
-      <p class="cs-source">依專案經驗整理的驗收重點</p>
+      <p class="cs-source">依專案經驗整理的驗收重點；兌換流程的驗收重點見 02 互動規格。</p>
       <ul class="cs-check">
-        <li>按下「確認兌換」前，提示寫清楚只能使用一次，以及會立即開始 30 分鐘倒數。</li>
-        <li>倒數中的畫面，條碼與剩餘時間在出示時容易辨識；按鈕下方註明由門市人員點選。</li>
-        <li>30 分鐘內確認時顯示兌換完成與日期；倒數結束時顯示已過期。</li>
-        <li>選擇 EC 通路時，顯示折價序號與前往平台的入口。</li>
         <li>CMS 可選的各字級與字數上限，在前台都依換行與超出規則呈現，版面不跑位。</li>
+        <li>連結開關關閉時，前台不顯示對應文字。</li>
+        <li>選擇 EC 通路時，顯示折價序號與前往平台的入口。</li>
       </ul>
     </div>
   </details>
@@ -685,11 +825,11 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   </div>
   <dl class="cs-roles cs-roles--wide">
     <div><dt>我的交付</dt><dd>前台所有頁面的設計：活動頁、我的折價券、選擇通路、門市兌換（確認提示、條碼與倒數）、EC 折價序號、兌換完成與已過期；前台文字規則；前台所有頁面的 HTML/CSS 切版與部分 jQuery 互動</dd></div>
-    <div><dt>協作分工</dt><dd>兌換規則（客戶與 PM）、品牌端 CMS 介面（另一位設計師）、系統整合（工程團隊）</dd></div>
+    <div><dt>協作分工</dt><dd>品牌端 CMS 介面（另一位設計師）、系統整合（工程團隊）</dd></div>
   </dl>
   <h3 class="case-subhead">回顧</h3>
   <div class="case-text">
-    <p>這次的前台設計需要同時考慮兩件事：品牌端如何在 CMS 設定內容，以及這些設定如何呈現在消費者使用的介面上。</p>
+    <p>回頭看，這個專案的設計判斷都圍繞著同一個問題：這個畫面是給誰看的。同一張券在手機上由消費者操作，到了收銀台交給門市人員核對；同一段文字由品牌端在 CMS 填寫，到了前台仍要維持版面。</p>
   </div>
 </section>
 
@@ -700,7 +840,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 
 <div class="v3-dock">
   <div class="v3-switch is-floating" role="navigation" aria-label="專案切換">
-    <a class="v3-switch-item pe pe--prev" href="../puli/" aria-label="上一個專案：埔里酒廠智慧導覽系統">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/puli-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：埔里酒廠智慧導覽</span></a>
+    <a class="v3-switch-item pe pe--prev" href="../chinchin/" aria-label="上一個專案：親親影城 購票體驗設計與專案管理">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/chinchin-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：親親影城</span></a>
     <span class="v3-sep" aria-hidden="true"></span>
     <a class="v3-switch-item" href="../index.html#works">所有專案</a>
     <span class="v3-sep" aria-hidden="true"></span>
@@ -726,20 +866,9 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   </div>
   <div class="ft-bottom">
     <p>© 2026 Helen Hsieh</p>
-    <a class="ft-top" href="#top" aria-label="返回頁面頂部"><span lang="en">TOP</span> <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5V3M4 7l4-4 4 4"/></svg></a>
+    <a class="ft-top" href="#top" aria-label="TOP 返回頁面頂部"><span lang="en">TOP</span> <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5V3M4 7l4-4 4 4"/></svg></a>
   </div>
 </footer>
-
-<div class="zp" id="mpFlow" role="dialog" aria-modal="true" aria-labelledby="mpFlowTitle" hidden>
-  <div class="zp-stage" tabindex="0" aria-label="圖片（放大後可用方向鍵或拖曳移動）">
-    <img data-src="../img/mamypoko-process/mamypoko-flow.jpg" alt="特定活動的流程圖：從 LINE 加入好友、領券、是否為會員的判斷、活動頁與表單，到我的折價券、門市兌換條碼與兌換成功或過期，並標註各步驟的文案確認" width="2000" height="1117" draggable="false">
-  </div>
-  <div class="zp-bar">
-    <p class="zp-title" id="mpFlowTitle">原始流程圖（特定活動）</p>
-    <button type="button" class="zp-zoom" aria-pressed="false" aria-label="放大到原尺寸"><span aria-hidden="true">＋</span></button>
-  </div>
-  <button type="button" class="zp-close" aria-label="關閉">✕</button>
-</div>
 
 <script src="../js/nav.js"></script>
 <script>
@@ -826,75 +955,40 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
 })();
 </script>
 <script>
-
+/* 01 兌換流程圖：放大檢視（複製橫式 SVG 到對話框，改掉重複的 id） */
 (function () {
-  document.querySelectorAll('.zp-open').forEach(openBtn => {
-    const dlg = document.getElementById(openBtn.getAttribute('aria-controls'));
-    if (!dlg) return;
-    const stage = dlg.querySelector('.zp-stage'), img = stage.querySelector('img');
-    const zoomBtn = dlg.querySelector('.zp-zoom'), closeBtn = dlg.querySelector('.zp-close');
-    let last = null, y = 0, zoomed = false, drag = null;
-    const inertBg = on => [...document.body.children].forEach(el => { if (el === dlg || el.tagName === 'SCRIPT') return; on ? el.setAttribute('inert', '') : el.removeAttribute('inert'); });
-    function setZoom(on, cx, cy) {
-      const r = img.getBoundingClientRect();
-      const fx = cx == null ? .5 : Math.min(Math.max((cx - r.left) / r.width, 0), 1);
-      const fy = cy == null ? .5 : Math.min(Math.max((cy - r.top) / r.height, 0), 1);
-      zoomed = on;
-      dlg.classList.toggle('is-zoom', on);
-      img.style.width = on ? img.getAttribute('width') + 'px' : '';
-      zoomBtn.setAttribute('aria-pressed', String(on));
-      zoomBtn.setAttribute('aria-label', on ? '縮小到整張' : '放大到原尺寸');
-      zoomBtn.firstElementChild.textContent = on ? '－' : '＋';
-      if (on) {
-        stage.scrollLeft = img.offsetLeft + fx * img.offsetWidth - stage.clientWidth / 2;
-        stage.scrollTop = img.offsetTop + fy * img.offsetHeight - stage.clientHeight / 2;
-      }
-    }
-    function open() {
-      last = openBtn; y = window.scrollY;
-      if (!img.getAttribute('src')) img.setAttribute('src', img.dataset.src);
-      document.documentElement.style.overflow = 'hidden';
-      dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('open'));
-      inertBg(true); setZoom(false); closeBtn.focus();
-    }
-    function close() {
-      if (dlg.hidden) return;
-      dlg.classList.remove('open'); dlg.hidden = true; inertBg(false);
-      document.documentElement.style.overflow = ''; window.scrollTo(0, y);
-      if (last) last.focus({ preventScroll: true });
-    }
-    openBtn.addEventListener('click', open);
-    closeBtn.addEventListener('click', close);
-    zoomBtn.addEventListener('click', () => setZoom(!zoomed));
-    stage.addEventListener('pointerdown', e => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop, moved: false }; });
-    stage.addEventListener('pointermove', e => {
-      if (!drag || !zoomed) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; stage.classList.add('is-dragging'); }
-      stage.scrollLeft = drag.l - dx; stage.scrollTop = drag.t - dy;
-    });
-    stage.addEventListener('pointerup', e => {
-      if (!drag) return;
-      const moved = drag.moved; drag = null; stage.classList.remove('is-dragging');
-      if (moved) return;
-      if (e.target === img) setZoom(!zoomed, e.clientX, e.clientY);
-      else if (e.target === stage && !zoomed) close();
-    });
-    stage.addEventListener('pointerleave', () => { drag = null; stage.classList.remove('is-dragging'); });
-    window.addEventListener('keydown', e => {
-      if (dlg.hidden) return;
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === '+' || e.key === '=') setZoom(true);
-      else if (e.key === '-') setZoom(false);
-      else if (e.key === 'Tab') {
-        const f = [stage, zoomBtn, closeBtn], i = f.indexOf(document.activeElement);
-        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-      }
-    });
-  });
+  const dlg = document.getElementById('mpBoardZoom');
+  const canvas = document.querySelector('.mp-board-canvas');
+  const src = canvas && canvas.querySelector('.mp-board-svg--wide');
+  if (!dlg || !src || typeof dlg.showModal !== 'function') return;
+  const stage = dlg.querySelector('.mp-zoom-stage'), closeBtn = dlg.querySelector('.mp-zoom-close');
+  let last = null;
+  function build() {
+    if (stage.firstChild) return;
+    const svg = src.cloneNode(true);
+    svg.querySelectorAll('[id]').forEach(el => { el.id = el.id + 'Z'; });
+    ['filter', 'clip-path', 'fill', 'marker-end', 'marker-start'].forEach(at => svg.querySelectorAll('[' + at + '*="url(#"]').forEach(el => el.setAttribute(at, el.getAttribute(at).replace(/url\(#([\w-]+)\)/, 'url(#$1Z)'))));
+    svg.setAttribute('aria-labelledby', (src.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean).map(i => i + 'Z').join(' '));
+    svg.classList.remove('mp-board-svg--wide');
+    stage.appendChild(svg);
+  }
+  function open(e) {
+    last = e.currentTarget === canvas ? canvas.querySelector('.mp-board-open') : e.currentTarget;
+    build();
+    document.documentElement.style.overflow = 'hidden';
+    dlg.showModal();
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    closeBtn.focus();
+  }
+  function onClose() { document.documentElement.style.overflow = ''; if (last) last.focus({ preventScroll: true }); }
+  canvas.querySelector('.mp-board-open').addEventListener('click', e => { e.stopPropagation(); open(e); });
+  canvas.addEventListener('click', open);
+  closeBtn.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', onClose);
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
+<script src="../js/mp-proto.js"></script>
 <script src="../js/site-footer.js"></script>
 <script src="../js/site-cursor.js"></script>
 <script src="../js/hero-orb.js" data-host="body" data-page data-shift-y="-.15" data-alpha=".7" data-colors="231,213,158|220,195,115|242,232,201"></script>

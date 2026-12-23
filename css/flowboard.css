@@ -1,0 +1,28 @@
+/* 流程圖板（埔里、史博館、親親、鴻海）
+   與滿意寶寶 01 兌換流程圖同一套樣式（css/mp-case.css 的 .mp-board）：面板底色 #ECE8E0、圖說 14/1.7、放大檢視對話框。
+   主欄 780px 以上顯示寬版 SVG，以下顯示直式 SVG（容器為 .v3-main）。
+   放大視窗：網站共用樣式把外距歸零，這裡用 margin:auto 讓對話框上下左右置中；高度跟著內容，最高 94vh。
+   對話框放在 figure 裡面，避免埔里 #entry > * 的寬度限制套到對話框。 */
+body.v4 .fb-board{margin:32px 0 0;}
+body.v4 .fb-board-canvas{position:relative;max-width:420px;border-radius:14px;background:#ECE8E0;overflow:hidden;cursor:zoom-in;}
+body.v4 .fb-board-svg{display:block;width:100%;height:auto;font-family:'Manrope','Noto Sans TC',sans-serif;}
+body.v4 .fb-board-svg--wide{display:none;}
+body.v4 .fb-cap{margin-top:14px;font-size:14px;line-height:1.7;color:rgba(30,31,28,.74);}
+body.v4 .fb-board-open{position:absolute;right:12px;top:12px;padding:4px 12px;border:0;border-radius:99px;background:rgba(30,31,28,.78);font:inherit;font-size:13px;line-height:1.6;color:#fff;cursor:pointer;}
+body.v4 .fb-board-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+body.v4 .fb-zoom{width:min(96vw,1400px);max-width:none;height:fit-content;max-height:min(94vh,1200px);margin:auto;padding:0;border:0;border-radius:12px;background:#ECE8E0;color:#1E1F1C;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;}
+body.v4 .fb-zoom::backdrop{background:rgba(20,20,18,.72);}
+body.v4 .fb-zoom-stage{width:100%;max-height:min(94vh,1200px);overflow:auto;overscroll-behavior:contain;}
+body.v4 .fb-zoom-stage > svg{display:block;width:max(100%,1100px);height:auto;font-family:'Manrope','Noto Sans TC',sans-serif;}
+body.v4 .fb-zoom-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+body.v4 .fb-zoom-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;line-height:1;color:#1E1F1C;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+body.v4 .fb-zoom-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@container (min-width:780px){
+  body.v4 .fb-board-canvas{max-width:none;}
+  body.v4 .fb-board-open{top:auto;bottom:12px;}
+  body.v4 .fb-board-svg--wide{display:block;}
+  body.v4 .fb-board-svg--narrow{display:none;}
+}
+@media print{
+  body.v4 .fb-board-open{display:none;}
+}

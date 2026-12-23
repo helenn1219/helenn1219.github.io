@@ -322,6 +322,9 @@ body.v4 footer.v4-foot{position:relative;}
 <link rel="stylesheet" href="../css/site-footer.css">
 <link rel="stylesheet" href="../css/case-next.css?v=10">
 <link rel="stylesheet" href="../css/case-spec.css">
+<link rel="stylesheet" href="../css/case-cx.css">
+<link rel="stylesheet" href="../css/case-cx-static.css">
+<link rel="stylesheet" href="../css/flowboard.css">
 </head>
 <body id="top" class="case-template case-lede-first puli-article puli-v2 puli-v3 v3-light v4">
 <a class="skip" href="#main">跳到內容</a>
@@ -372,24 +375,15 @@ body.v4 footer.v4-foot{position:relative;}
     <div class="detail-meta-item"><div class="detail-meta-label">專案範圍</div><div class="detail-meta-value"><span class="nb">13 個景點</span>／<span class="nb">四語導覽</span></div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">使用裝置</div><div class="detail-meta-value"><span class="nb">桌機瀏覽器、手機</span><br><span class="nb">43 吋 Kiosk</span></div></div>
   </div>
+  <section class="cx" aria-label="設計挑戰與設計方案">
+    <div class="cx-item cx-item--c"><p class="cx-k">設計挑戰</p><h2 class="cx-h"><span class="cx-ln">如何讓同一套導覽，在三種裝置、</span><span class="cx-ln">四種語言與<wbr>園區現場都好用？</span></h2></div>
+    <div class="cx-item cx-item--s"><p class="cx-k">設計方案</p><h2 class="cx-h"><span class="cx-ln">共用資訊架構，</span><span class="cx-ln">依裝置與<wbr>到訪情境<wbr>調整介面</span></h2></div>
+  </section>
   <div class="v4-info-cols">
     <div class="case-role">
-      <h2>我的工作</h2>
+      <h2>我的角色</h2>
       <p>參與現場勘查與需求討論，依桌機瀏覽器、手機與 <span class="nb">43 吋直立 Kiosk</span> 規劃導覽介面與操作流程，並在 Figma 整理共用元件與介面規範。</p>
-      <dl class="cs-roles">
-        <div><dt>我負責</dt><dd>跨裝置介面、操作流程與 Wireframe；手繪導覽地圖；掃描現場標示後開啟景點頁的流程、現場四語標示牌與景點介面；AI 導覽的入口與內容銜接</dd></div>
-        <div><dt>客戶既定需求</dt><dd>AI 導覽、掃描 <span class="nb">QR Code</span> 直接進入景點頁</dd></div>
-        <div><dt>PM 與工程</dt><dd>與我確認規格；工程切版後，一起在手機、桌機與 Kiosk 上實測調整</dd></div>
-        <div><dt>其他團隊負責</dt><dd>AI 模型與對話、AI 語音、360° 環景</dd></div>
-      </dl>
-    </div>
-    <div class="case-role v4-challenges">
-      <h2>專案挑戰</h2>
-      <ul class="v4-q">
-        <li><a href="#entry"><span class="v4-q-t">如何讓密集地標的標籤清楚可<span class="v4-q-tail">辨<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#cross-device"><span class="v4-q-t">如何兼顧手機與 Kiosk 操<span class="v4-q-tail">作<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#multilingual"><span class="v4-q-t">如何容納不同語言的文字長<span class="v4-q-tail">度<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-      </ul>
+      <p>AI 模型與對話、AI 語音與 360° 環景由其他團隊負責。規格與 PM、工程確認，工程切版後一起在<span class="nb">手機</span>、桌機與 Kiosk 上實測調整。</p>
     </div>
   </div>
   <div class="cs-needs">
@@ -398,7 +392,7 @@ body.v4 footer.v4-foot{position:relative;}
       <li><b>三種裝置</b>同一套導覽要在桌機瀏覽器、手機與 43 吋直立 Kiosk 上使用。</li>
       <li><b>操作距離</b>Kiosk 螢幕大，要考量操作距離與不同身高訪客的觸及範圍。</li>
       <li><b>四語文字</b>中、英、日、韓的名稱長度差很多，標籤與按鈕都要放得下。</li>
-      <li><b>現場入口</b>訪客在景點旁掃描標示即可開啟景點頁；AI 導覽入口也是既定需求。</li>
+      <li><b>現場入口</b>訪客在景點旁掃描標示即可開啟景點頁，介面也要提供 AI 導覽入口。</li>
     </ul>
   </div>
 </div>
@@ -431,6 +425,108 @@ body.v4 footer.v4-foot{position:relative;}
     <figcaption><b>完整地圖</b>景點、道路與停車場依現場位置配置</figcaption>
   </figure>
 
+  <h3 class="case-subhead" id="flow">兩個入口，通往同一個景點頁</h3>
+  <div class="case-text">
+    <p>訪客可以從地圖一路點進景點，也可以在景點旁掃描標示牌上的 QR Code。我負責入口流程、現場標示牌與景點介面：兩條路線最後開啟的，都是同一個景點頁。</p>
+  </div>
+  <figure class="fb-board v2-wide">
+    <div class="fb-board-canvas">
+<svg class="fb-board-svg fb-board-svg--wide" viewBox="0 0 900 644.068" role="img" aria-labelledby="puWT puWD" xmlns="http://www.w3.org/2000/svg">
+<title id="puWT">埔里酒廠導覽：兩個入口通往同一個景點頁</title>
+<desc id="puWD">入口 A，從地圖進入：1 首頁地圖，手繪園區地圖，點選「旗艦館」；2 樓層頁 1F，以 1F／2F 頁籤切換樓層，點選 2F；3 樓層頁 2F，點選平面圖上的「酒廠時光軸」，開啟景點頁。入口 B，在景點旁掃碼：B 現場標示牌，在酒廠時光軸旁，附中、日、韓、英說明；掃描後直接開啟同一個景點頁，不經過步驟 1–3。同一個景點頁：酒廠時光軸（酒廠沿革），有照片、介紹與 AI 導覽入口，底部可切換四語。</desc>
+<defs>
+<pattern id="puWG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="puWS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="puWC0"><rect width="120" height="129.5" rx="7"/></clipPath>
+<marker id="puWA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="900" height="644.068" fill="url(#puWG)"/>
+<rect x="14" y="14" width="660" height="325.568" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">A　從地圖進入</text>
+<text x="34" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">1</tspan> 首頁地圖</text>
+<g transform="translate(34 90)"><image href="../img/puli-visual/flow-home.webp" width="96" height="203.568" preserveAspectRatio="xMidYMid meet" filter="url(#puWS)"/><rect x="39.4" y="76.5" width="18.2" height="10.2" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="34" y="317.568" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">手繪園區地圖</text>
+<text x="240" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">2</tspan> 樓層頁 1F</text>
+<g transform="translate(240 90)"><image href="../img/puli-visual/flow-1f.webp" width="96" height="203.568" preserveAspectRatio="xMidYMid meet" filter="url(#puWS)"/><rect x="48.0" y="46.0" width="47.0" height="9.4" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="240" y="317.568" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">以 1F／2F 頁籤切換樓層</text>
+<text x="446" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">3</tspan> 樓層頁 2F</text>
+<g transform="translate(446 90)"><image href="../img/puli-visual/flow-2f.webp" width="96" height="203.568" preserveAspectRatio="xMidYMid meet" filter="url(#puWS)"/><rect x="67.7" y="109.5" width="27.8" height="14.2" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="446" y="317.568" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">平面圖上的景點標籤</text>
+<path d="M134 191.784 H234" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puWA)"/>
+<text x="185" y="181.784" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">點選「旗艦館」</text>
+<path d="M340 191.784 H440" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puWA)"/>
+<text x="391" y="181.784" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">點選 2F</text>
+<rect x="14" y="359.568" width="660" height="270.5" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="384.568" font-size="14.5" font-weight="600" fill="#1E1F1C">B　在景點旁掃碼</text>
+<text x="34" y="423.568" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">B</tspan> 現場標示牌</text>
+<g transform="translate(34 435.568)"><rect width="120" height="129.5" rx="7" fill="#fff" filter="url(#puWS)"/><image href="../img/puli-visual/flow-sign.webp" width="120" height="129.5" preserveAspectRatio="xMidYMid slice" clip-path="url(#puWC0)"/><rect x=".5" y=".5" width="119" height="128.5" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="34" y="589.068" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">酒廠時光軸旁的標示牌</text>
+<text x="34" y="608.068" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">附中、日、韓、英說明</text>
+<rect x="690" y="14" width="196" height="616.068" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="706" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">同一個景點頁<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">A＋B</tspan></text>
+<g transform="translate(733 175.406)"><image href="../img/puli-visual/flow-poi.webp" width="110" height="233.255" preserveAspectRatio="xMidYMid meet" filter="url(#puWS)"/></g>
+<text x="788" y="432.662" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="middle">酒廠時光軸（酒廠沿革）</text>
+<text x="788" y="451.662" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="middle">照片、介紹、AI 導覽入口</text>
+<text x="788" y="470.662" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="middle">底部可切換四語</text>
+<path d="M546 191.784 H708 V215.406 H727" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puWA)"/>
+<text x="608" y="181.784" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">點選「酒廠時光軸」</text>
+<path d="M158 500.318 H708 V368.662 H727" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puWA)"/>
+<text x="431" y="490.318" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">掃描 QR Code</text>
+<text x="431" y="522.318" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="middle">掃描後直接開啟，不經過步驟 1–3</text>
+</svg>
+<svg class="fb-board-svg fb-board-svg--narrow" viewBox="0 0 360 1210.41" role="img" aria-labelledby="puNT puND" xmlns="http://www.w3.org/2000/svg">
+<title id="puNT">埔里酒廠導覽：兩個入口通往同一個景點頁（直式）</title>
+<desc id="puND">入口 A，從地圖進入：1 首頁地圖，手繪園區地圖，點選「旗艦館」；2 樓層頁 1F，以 1F／2F 頁籤切換樓層，點選 2F；3 樓層頁 2F，點選平面圖上的「酒廠時光軸」，開啟景點頁。入口 B，在景點旁掃碼：B 現場標示牌，在酒廠時光軸旁，附中、日、韓、英說明；掃描後直接開啟同一個景點頁，不經過步驟 1–3。同一個景點頁：酒廠時光軸（酒廠沿革），有照片、介紹與 AI 導覽入口，底部可切換四語。</desc>
+<defs>
+<pattern id="puNG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="puNS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="puNC0"><rect width="72" height="77.7" rx="5"/></clipPath>
+<marker id="puNA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="360" height="1210.41" fill="url(#puNG)"/>
+<rect x="24" y="14" width="316" height="656.029" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">A　從地圖進入</text>
+<g transform="translate(40 70)"><image href="../img/puli-visual/flow-home.webp" width="72" height="152.676" preserveAspectRatio="xMidYMid meet" filter="url(#puNS)"/><rect x="29.5" y="57.4" width="13.7" height="7.6" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="126" y="88" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">1</tspan> 首頁地圖</text>
+<text x="126" y="110" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">手繪園區地圖</text>
+<g transform="translate(40 282.676)"><image href="../img/puli-visual/flow-1f.webp" width="72" height="152.676" preserveAspectRatio="xMidYMid meet" filter="url(#puNS)"/><rect x="36.0" y="34.5" width="35.3" height="7.0" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="126" y="300.676" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">2</tspan> 樓層頁 1F</text>
+<text x="126" y="322.676" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">以 1F／2F 頁籤切換樓層</text>
+<g transform="translate(40 495.353)"><image href="../img/puli-visual/flow-2f.webp" width="72" height="152.676" preserveAspectRatio="xMidYMid meet" filter="url(#puNS)"/><rect x="50.8" y="82.1" width="20.9" height="10.7" rx="3" fill="none" stroke="#8B2635" stroke-width="1.8"/></g>
+<text x="126" y="513.353" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">3</tspan> 樓層頁 2F</text>
+<text x="126" y="535.353" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">平面圖上的景點標籤</text>
+<path d="M76.0 230.676 V274.676" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puNA)"/>
+<text x="88" y="257.676" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">點選「旗艦館」</text>
+<path d="M76.0 443.353 V487.353" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puNA)"/>
+<text x="88" y="470.353" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">點選 2F</text>
+<path d="M76.0 656.029 V696.029 H351" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4"/>
+<text x="343" y="688.029" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="end">點選「酒廠時光軸」</text>
+<rect x="24" y="722.029" width="306" height="155.7" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="747.029" font-size="14.5" font-weight="600" fill="#1E1F1C">B　在景點旁掃碼</text>
+<g transform="translate(40 778.029)"><rect width="72" height="77.7" rx="5" fill="#fff" filter="url(#puNS)"/><image href="../img/puli-visual/flow-sign.webp" width="72" height="77.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#puNC0)"/><rect x=".5" y=".5" width="71" height="76.7" rx="4.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="796.029" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#8B2635">B</tspan> 現場標示牌</text>
+<text x="126" y="818.029" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">酒廠時光軸旁的標示牌</text>
+<text x="126" y="837.029" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">附中、日、韓、英說明</text>
+<path d="M76.0 863.729 V961.729" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puNA)"/>
+<text x="88" y="903.729" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">掃描 QR Code</text>
+<text x="88" y="923.729" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">直接開啟，不經過步驟 1–3</text>
+<path d="M351 696.029 V943.729 H232 V961.729" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#puNA)"/>
+<rect x="24" y="965.729" width="316" height="230.676" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="990.729" font-size="14.5" font-weight="600" fill="#1E1F1C">同一個景點頁<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">A＋B</tspan></text>
+<g transform="translate(40 1021.73)"><image href="../img/puli-visual/flow-poi.webp" width="72" height="152.676" preserveAspectRatio="xMidYMid meet" filter="url(#puNS)"/></g>
+<text x="126" y="1039.73" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">酒廠時光軸（酒廠沿革）</text>
+<text x="126" y="1058.73" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">照片、介紹、AI 導覽入口</text>
+<text x="126" y="1077.73" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">底部可切換四語</text>
+</svg>
+      <button type="button" class="fb-board-open" aria-haspopup="dialog" aria-controls="puBoardZoom">放大檢視 <span aria-hidden="true">⤢</span></button>
+    </div>
+    <figcaption class="fb-cap">以手機設計稿重新編排的流程；點選順序已在上線網站實際操作核對。點選流程圖可放大閱讀文字與畫面。</figcaption>
+    <dialog class="fb-zoom" id="puBoardZoom" aria-label="兩個入口流程圖（放大檢視）">
+      <div class="fb-zoom-stage" tabindex="0" aria-label="放大的流程圖，可捲動檢視"></div>
+      <button type="button" class="fb-zoom-close" aria-label="關閉">✕</button>
+    </dialog>
+  </figure>
+
   <h3 class="case-subhead">讓景點標籤在地圖上清楚呈現</h3>
   <div class="case-text">
     <p>地圖色彩鮮豔，部分場館位置相近，標籤容易遮住建築或彼此干擾。我選用半透明深咖啡底搭配白字，考量辨識度與品牌視覺，也減少對地圖的遮擋；調整標籤位置時，仍讓每個標籤對應到正確的場館。</p>
@@ -457,26 +553,6 @@ body.v4 footer.v4-foot{position:relative;}
   </figure>
   </div>
 
-  <h3 class="case-subhead">從現場標示進入景點內容</h3>
-  <div class="case-text">
-    <p>掃描 QR Code 直接進入景點頁是專案的既定需求。我負責入口流程、現場標示牌與景點介面：訪客在景點旁掃碼，打開的就是同一個景點的內容。</p>
-  </div>
-  <ol class="cs-steps" aria-label="從現場標示到景點頁">
-    <li><span>景點旁的四語標示牌</span></li>
-    <li><span>用手機掃描 QR Code</span></li>
-    <li><span>開啟同一景點的景點頁</span></li>
-  </ol>
-  <div class="case-row case-row--qr case-media v2-wide">
-    <figure class="case-figure" style="--r:1.3333">
-      <span class="fig-media"><img src="../img/puli-onsite/onsite-2-w1130.webp" alt="酒廠時光軸景點旁附四語說明的 QR Code 標示牌 現場實拍" width="2048" height="1536" loading="lazy"></span>
-      <figcaption><b>現場標示牌</b>酒廠時光軸（酒廠沿革）旁，附四語說明的 QR Code</figcaption>
-    </figure>
-    <span class="case-row-arrow" aria-hidden="true">掃描後進入</span>
-    <figure class="case-figure" style="--r:0.4607">
-      <span class="fig-media device-trim"><img src="../img/puli-mockup/mockup-2-w1080.webp" alt="手機版酒廠時光軸（酒廠沿革）景點頁設計稿：景點照片、介紹文字與底部語言切換" width="1080" height="1920" loading="lazy"></span>
-      <figcaption><b>景點頁設計稿</b>同一景點：酒廠時光軸</figcaption>
-    </figure>
-  </div>
 </section>
 
 <section class="case-section" id="cross-device">
@@ -526,7 +602,7 @@ body.v4 footer.v4-foot{position:relative;}
         <figcaption><b>43 吋 Kiosk</b>沿用相同的樓層頁籤與底部列</figcaption>
       </figure>
     </div>
-    <p class="case-note puli-aside-sub">動態效果方面，我曾蒐集地圖雲朵、鳥群與縮放回彈等效果的實作方式，與工程端討論；經 PM 與工程評估後，團隊決定減少非必要的裝飾，優先考量導覽操作與裝置效能。</p>
+    <p class="case-note puli-aside-sub">動態效果方面，我曾蒐集地圖雲朵、鳥群與縮放回彈等效果的實作方式，與 PM、工程一起評估後，減少非必要的裝飾，優先考量導覽操作與裝置效能。</p>
   </div>
 </section>
 
@@ -560,26 +636,17 @@ body.v4 footer.v4-foot{position:relative;}
 
 <section class="case-section case-section--end case-outcome" id="outcome">
   <div class="case-head">
-    <span class="detail-tag"><i class="detail-tag-dot"></i>04 · OUTCOME</span>
+    <span class="detail-tag"><i class="detail-tag-dot"></i>04 · VALIDATION &amp; OUTCOME</span>
     <h2 class="onsite-title">四語導覽上線，支援手機與 Kiosk</h2>
   </div>
   <div class="case-text">
     <p>專案在 90 個工作天的時程內，由 PM、工程團隊與我共同完成上線，涵蓋 13 個景點與四種語言。</p>
   </div>
-  <dl class="cs-roles cs-roles--wide">
+  <dl class="cs-roles cs-roles--wide" id="validation">
     <div><dt>我的交付</dt><dd>桌機、手機與 Kiosk 的導覽介面；手繪地圖；現場標示到景點頁的入口流程與四語標示牌；Figma 共用元件與介面規範</dd></div>
-    <div><dt>上線後</dt><dd>到埔里現場操作行動版</dd></div>
+    <div><dt>實際確認</dt><dd>工程切版後在 43 吋 Kiosk 上操作，確認並調整語言切換等配置；以手機錄影確認拖曳提示的出現與隱藏（見 01）；在 Figma 逐一預覽四語名稱，換行規則寫進交付文件（見 03）；上線後到園區現場操作行動版</dd></div>
+    <div><dt>後續驗證</dt><dd>邀請初次到訪的訪客完成找景點、切換樓層與語言等任務</dd></div>
   </dl>
-  <div class="case-row case-row--pair case-media">
-    <figure class="case-figure" style="--r:1.333">
-      <span class="fig-media"><img src="../img/puli-onsite/onsite-1-w1100.webp" alt="合成示意圖：手機顯示導覽首頁地圖，背景為埔里酒廠園區入口" width="2048" height="1536" loading="lazy"></span>
-      <figcaption><b>行動版首頁</b>合成示意，背景為埔里酒廠園區入口</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.75">
-      <span class="fig-media"><img src="../img/puli-onsite/onsite-3-w690.webp" alt="埔里酒廠台酒旗艦館入口與指標" width="1536" height="2048" loading="lazy"></span>
-      <figcaption><b>旗艦館入口</b>園區現場</figcaption>
-    </figure>
-  </div>
 
   <h3 class="case-subhead">回顧</h3>
   <div class="case-text">
@@ -593,11 +660,11 @@ body.v4 footer.v4-foot{position:relative;}
 
 <div class="v3-dock">
   <div class="v3-switch is-floating" role="navigation" aria-label="專案切換">
-    <a class="v3-switch-item pe pe--prev" href="../chinchin/" aria-label="上一個專案：親親影城 購票體驗設計與專案管理">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/chinchin-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：親親影城</span></a>
+    <a class="v3-switch-item pe pe--prev" href="../museum/" aria-label="上一個專案：國立歷史博物館 AR 探索">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/museum-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：史博館 AR 探索</span></a>
     <span class="v3-sep" aria-hidden="true"></span>
     <a class="v3-switch-item" href="../index.html#works">所有專案</a>
     <span class="v3-sep" aria-hidden="true"></span>
-    <a class="v3-switch-item pe" href="../mamypoko/" aria-label="下一個專案：嬌聯滿意寶寶 LINE 優惠券前台"><span class="pe-thumb" aria-hidden="true"><img src="../img/next/mamypoko-thumb.webp?v=2" width="144" height="78" alt="" decoding="async"></span>下一個<span class="pe-name" aria-hidden="true">：滿意寶寶 LINE 優惠券</span>&nbsp;→</a>
+    <a class="v3-switch-item pe" href="../chinchin/" aria-label="下一個專案：親親影城 購票體驗設計與專案管理"><span class="pe-thumb" aria-hidden="true"><img src="../img/next/chinchin-thumb.webp" width="144" height="78" alt="" decoding="async"></span>下一個<span class="pe-name" aria-hidden="true">：親親影城</span>&nbsp;→</a>
   </div>
 </div>
 
@@ -727,6 +794,7 @@ document.querySelectorAll('video.loop-demo').forEach(v => {
 </script>
 <script src="../js/link-preview.js"></script>
 <script src="../js/site-footer.js"></script>
+<script src="../js/flowboard.js"></script>
 <script src="../js/site-cursor.js"></script>
 <script src="../js/hero-orb.js" data-host="body" data-page data-shift-y="-.15" data-alpha=".7" data-colors="203,157,164|180,114,124|226,201,204"></script>
 </body>

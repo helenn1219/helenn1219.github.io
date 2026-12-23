@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>門市兌換流程互動展示｜滿意寶寶 LINE 優惠券 | Helen Hsieh</title>
+<meta name="description" content="依滿意寶寶 LINE 優惠券原設計稿重建的門市兌換流程互動展示：選擇通路、確認提示、30 分鐘倒數與條碼、兌換完成與已過期。示範資料。">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/mp-proto.css">
+<style>
+*{box-sizing:border-box;margin:0;}
+html{background:#F6F4EF;}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font-family:'Manrope','Noto Sans TC',sans-serif;color:#1E1F1C;--accent:#7E5A1C;}
+.pt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(24px,4vw);border-bottom:1px solid rgba(30,31,28,.12);}
+.pt-back{font-size:14px;color:rgba(30,31,28,.78);text-decoration:none;}
+.pt-back:hover{color:var(--accent);}
+.pt-back:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.pt-title{font-size:14px;font-weight:500;color:rgba(30,31,28,.7);text-align:right;}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:48px;padding:40px max(24px,4vw) 48px;}
+.pt-side{max-width:300px;justify-self:end;}
+.pt-side h1{font-size:24px;font-weight:600;line-height:1.4;letter-spacing:.4px;}
+.pt-side p{margin-top:14px;font-size:15px;line-height:1.8;color:rgba(30,31,28,.82);}
+.pt-side .pt-src{font-size:13.5px;color:rgba(30,31,28,.66);}
+.pt-steps{max-width:260px;justify-self:start;list-style:none;padding:0;font-size:14px;line-height:1.7;color:rgba(30,31,28,.74);}
+.pt-steps li{position:relative;padding:0 0 14px 22px;}
+.pt-steps li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);}
+.pt-steps li::after{content:"";position:absolute;left:7px;top:1.4em;bottom:2px;width:1px;background:rgba(30,31,28,.18);}
+.pt-steps li:last-child::after{display:none;}
+.pt-steps b{display:block;font-weight:600;color:#1E1F1C;}
+@media (max-width:980px){
+  main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px;padding-top:28px;}
+  .pt-side{justify-self:center;max-width:440px;text-align:center;}
+  .pt-steps{display:none;}
+}
+@media (max-width:540px){.pt-title{display:none;}.pt-side h1{font-size:21px;}}
+</style>
+</head>
+<body>
+<header class="pt-bar">
+  <a class="pt-back" href="../#redeem">← 回到滿意寶寶案例</a>
+  <p class="pt-title">滿意寶寶 LINE 優惠券｜門市兌換流程</p>
+</header>
+<main>
+  <div class="pt-side">
+    <h1>門市兌換流程<br>互動展示</h1>
+    <p>消費者在收銀台出示這個畫面，門市人員核對通路、掃描條碼，在 30 分鐘內按下「確認兌換」。</p>
+    <p class="pt-src">依原專案設計稿與流程圖重建。通路、商品、條碼與日期皆為示範資料，無法實際兌換。</p>
+  </div>
+  <div data-mpp></div>
+  <ol class="pt-steps" aria-label="流程">
+    <li><b>選擇兌換通路</b>門市或電商，選好按「下一步」</li>
+    <li><b>確認提示</b>寫清楚只能使用一次、按下就開始倒數</li>
+    <li><b>兌換中</b>通路名稱、剩餘時間與條碼，按鈕由門市人員點選</li>
+    <li><b>兌換完成／已過期</b>時間內確認即完成；倒數結束即過期</li>
+  </ol>
+</main>
+<script src="../../js/mp-proto.js"></script>
+</body>
+</html>

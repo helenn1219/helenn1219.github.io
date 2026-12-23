@@ -315,7 +315,8 @@ body.v4.cc-article .v3-switch{display:flex;}
 .cc-table td{padding:14px 16px 14px 0;vertical-align:top;border-bottom:1px solid var(--border-dim);}
 .cc-table td:first-child{white-space:nowrap;}
 .cc-dots{letter-spacing:2px;font-size:12px;color:var(--accent);}
-.cc-dots i{font-style:normal;color:rgba(30,31,28,.16);}
+.cc-dots i{font-style:normal;color:rgba(30,31,28,.26);}
+.cc-table caption .cc-cap-k{display:block;margin-top:4px;font-size:13.5px;font-weight:400;letter-spacing:.2px;color:rgba(30,31,28,.62);}
 .cc-st{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;white-space:nowrap;background:var(--accent-wash);color:var(--accent);}
 .cc-st.is-urgent{background:rgba(196,94,20,.1);color:#9A4A0E;}
 /* 每週檢核點 */
@@ -329,7 +330,7 @@ body.v4.cc-article .v3-switch{display:flex;}
   .cc-table-wrap{overflow:visible;}
   .cc-table{min-width:0;}
   .cc-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
-  .cc-table,.cc-table tbody,.cc-table tr,.cc-table td{display:block;}
+  .cc-table,.cc-table caption,.cc-table tbody,.cc-table tr,.cc-table td{display:block;}
   .cc-table tr{padding:14px 0;border-bottom:1px solid var(--border-dim);}
   .cc-table td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:4px 0;border:none;white-space:normal;}
   .cc-table td:first-child{white-space:normal;}
@@ -344,6 +345,10 @@ body.v4.cc-article .v3-switch{display:flex;}
 <link rel="stylesheet" href="../css/site-logo.css">
 <link rel="stylesheet" href="../css/site-footer.css">
 <link rel="stylesheet" href="../css/case-next.css?v=10">
+<link rel="stylesheet" href="../css/case-visual.css">
+<link rel="stylesheet" href="../css/case-cx.css">
+<link rel="stylesheet" href="../css/case-cx-static.css">
+<link rel="stylesheet" href="../css/flowboard.css">
 </head>
 <body id="top" class="case-template case-lede-first cc-article puli-v3 v3-light v4">
 <a class="skip" href="#main">跳到內容</a>
@@ -375,7 +380,7 @@ body.v4.cc-article .v3-switch{display:flex;}
   <a class="v4-back" href="../index.html#works">← 返回所有專案</a>
   <h1 class="v4-title">親親影城<br>購票體驗設計與專案管理</h1>
   <ul class="v4-role" aria-label="負責項目"><li class="v4-chip">專案管理</li><li class="v4-chip">使用者研究</li><li class="v4-chip">UI/UX 設計</li></ul>
-  <p class="v4-sub">親親影城是以台中北屯區居民為主的社區型影城，原官網無法線上購票，也沒有響應式版面。這是 5 人團隊的 side project，我擔任 PM 並參與 UI/UX 設計：從使用者研究與網站架構開始，規劃新增會員專區與線上購票，管理約一個月的時程，並在前端完成後負責前台驗收。</p>
+  <p class="v4-sub">親親影城是以台中北屯區居民為主的社區型影城，原官網無法線上購票，也沒有響應式版面。我們 5 人團隊以它為題做網站改版（side project），約一個月內完成設計與前端實作，企劃、設計、前端三條工作線必須同時推進。我擔任 PM 並參與 UI/UX：用 WBS 排定頁面優先順序與流程，用時程表對齊交接點，並在前端完成後主責前台驗收。</p>
   <a class="v4-live" href="https://www.behance.net/gallery/215677267/-UI-UX-Redesign" target="_blank" rel="noopener">在 Behance 查看 ↗</a>
 </header>
 
@@ -388,22 +393,18 @@ body.v4.cc-article .v3-switch{display:flex;}
   <div class="detail-meta">
     <div class="detail-meta-item"><div class="detail-meta-label">我的角色</div><div class="detail-meta-value">PM + UI/UX Designer</div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">專案期間</div><div class="detail-meta-value"><span class="nb">2024.07–08</span> · <span class="nb">約一個月</span></div></div>
-    <div class="detail-meta-item"><div class="detail-meta-label">團隊</div><div class="detail-meta-value"><span class="nb">5 人</span> · <span class="nb">企劃、設計、前端</span></div></div>
+    <div class="detail-meta-item"><div class="detail-meta-label">團隊</div><div class="detail-meta-value"><span class="nb">5 人 side project</span> · <span class="nb">企劃、設計、前端</span></div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">專案範圍</div><div class="detail-meta-value"><span class="nb">響應式網站</span> · <span class="nb">前台與後台</span></div></div>
   </div>
+  <section class="cx" aria-label="設計挑戰與設計方案">
+    <div class="cx-item cx-item--c"><p class="cx-k">設計挑戰</p><h2 class="cx-h"><span class="cx-ln">如何讓&nbsp;5&nbsp;人團隊<wbr>在一個月內，</span><span class="cx-ln">把無法線上購票的<wbr>舊官網改版完成？</span></h2></div>
+    <div class="cx-item cx-item--s"><p class="cx-k">設計方案</p><h2 class="cx-h"><span class="cx-ln">重整需求與<wbr>網站架構，</span><span class="cx-ln">用&nbsp;WBS、時程與測試表<wbr>把設計帶到成品</span></h2></div>
+  </section>
   <div class="v4-info-cols">
     <div class="case-role">
-      <h2>我的工作</h2>
-      <p>負責原網站分析、使用者研究與網站前後台架構，把架構展開成 WBS，標出每一頁的優先程度與流程；也製作時程表與檢核點行事曆，每天更新企劃、設計、前端三條工作線的進度。</p>
+      <h2>我的角色</h2>
+      <p>負責原網站分析、使用者研究與網站前後台架構，把架構展開成 WBS，標出每一頁的優先程度與<span class="nb">流程</span>；也製作時程表與檢核點行事曆，每天更新企劃、設計、前端三條工作線的進度。</p>
       <p>設計端參與 Wireframe 與前台 UI；前端完成後，我主責前台驗收，用 QAQC 測試表逐頁比對設計稿並追蹤修正。前端切版由團隊其他成員負責。</p>
-    </div>
-    <div class="case-role v4-challenges">
-      <h2>專案挑戰</h2>
-      <ul class="v4-q">
-        <li><a href="#research"><span class="v4-q-t">如何從舊官網的問題，決定要新增哪些功<span class="v4-q-tail">能<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#plan"><span class="v4-q-t">如何讓 5 人團隊在一個月內對齊範圍與進<span class="v4-q-tail">度<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#qa"><span class="v4-q-t">如何確認前端成品與設計稿一<span class="v4-q-tail">致<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-      </ul>
     </div>
   </div>
 </div>
@@ -448,14 +449,14 @@ body.v4.cc-article .v3-switch{display:flex;}
 <section class="case-section" id="architecture">
   <div class="case-head">
     <span class="detail-tag"><i class="detail-tag-dot"></i>02 · ARCHITECTURE</span>
-    <h2 class="onsite-title">把需求整理成前後台架構與 WBS</h2>
+    <h2 class="onsite-title">整理前後台架構，排定頁面優先順序</h2>
   </div>
   <div class="case-text">
     <p>我依研究結果整理網站地圖。前台保留原有的主要選單，新增「會員專區」與「線上購票劃位」頁面，並加入快速購票、FB、IG 與 GO TOP 懸浮按鈕；後台則規劃電影、場次、活動公告、會員資料與客服信箱的管理功能，讓影城人員能自行維護內容。</p>
   </div>
-  <figure class="case-figure case-media">
-    <span class="fig-media"><img src="../img/chinchin-case/sitemap.webp" alt="親親影城網站地圖：前台八個主選單與新增的會員專區、線上購票劃位頁面，懸浮按鈕為快速購票、FB、IG、GO TOP；後台為電影、場次、活動公告、會員資料、客服信箱與幫助中心管理；右側對照 Wireframe 中的位置" width="1024" height="576" loading="lazy"></span>
-    <figcaption><b>網站地圖｜前台與後台</b>黃色為新增的功能頁面，右側對照在 Wireframe 中的位置</figcaption>
+  <figure class="case-figure case-media cc2-pan">
+    <span class="fig-media" tabindex="0" role="region" aria-label="網站地圖，小螢幕可左右捲動"><img src="../img/chinchin-case/sitemap.webp" alt="親親影城網站地圖：前台八個主選單與新增的會員專區、線上購票劃位頁面，懸浮按鈕為快速購票、FB、IG、GO TOP；後台為電影、場次、活動公告、會員資料、客服信箱與幫助中心管理；右側對照 Wireframe 中的位置" width="1024" height="576" loading="lazy"></span>
+    <figcaption><b>網站地圖｜前台與後台</b>原專案文件；黃色為新增的功能頁面，右側對照在 Wireframe 中的位置<span class="cc2-pan-hint">可左右滑動查看完整圖面</span></figcaption>
   </figure>
   <h3 class="case-subhead cc-sub">用 WBS 決定先做什麼</h3>
   <div class="case-text">
@@ -463,7 +464,7 @@ body.v4.cc-article .v3-switch{display:flex;}
   </div>
   <div class="cc-table-wrap case-media" role="region" aria-label="WBS 節錄" tabindex="0">
     <table class="cc-table">
-      <caption>WBS 節錄｜優先程度與頁面流程</caption>
+      <caption>WBS 節錄｜優先程度與頁面流程<small class="cc-cap-k">節錄自原專案 WBS。優先程度共 4 級，● 越多越優先。</small></caption>
       <thead><tr><th scope="col">優先程度</th><th scope="col">頁面</th><th scope="col">流程與狀態</th></tr></thead>
       <tbody>
         <tr><td data-label="優先程度"><span class="cc-dots" aria-label="4 級">●●●●</span></td><td data-label="頁面">線上購票</td><td data-label="流程與狀態">選擇場次 → 選擇座位 → 選擇票種 → 付款；付款失敗時停留在原頁並以跳窗提示</td></tr>
@@ -475,9 +476,97 @@ body.v4.cc-article .v3-switch{display:flex;}
       </tbody>
     </table>
   </div>
+  <figure class="fb-board">
+    <div class="fb-board-canvas">
+<svg class="fb-board-svg fb-board-svg--wide" viewBox="0 0 900 538.2" role="img" aria-labelledby="ccbWT ccbWD" xmlns="http://www.w3.org/2000/svg">
+<title id="ccbWT">親親影城線上購票流程圖</title>
+<desc id="ccbWD">線上購票，依 WBS 頁面流程：01 選擇場次，依序選電影、日期與場次；02 選擇座位，座位表區分可選、已選擇與已售出，按「下一步」；03 選擇票種，頁籤切換一般、會員與銀行優惠，加減按鈕選張數；04 確認訂單明細，確認座位、票種與發票方式後，按「確認付款」進入付款。例外：付款失敗時停留在原頁，並以跳窗提示。</desc>
+<defs>
+<pattern id="ccbWG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="ccbWS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="ccbWC0"><rect width="240" height="132.6" rx="7"/></clipPath>
+<marker id="ccbWA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="900" height="538.2" fill="url(#ccbWG)"/>
+<rect x="14" y="14" width="872" height="510.2" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">線上購票<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">依 WBS 頁面流程</tspan></text>
+<text x="34" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">01</tspan> 選擇場次</text>
+<g transform="translate(34 90)"><rect width="240" height="132.6" rx="7" fill="#fff" filter="url(#ccbWS)"/><image href="../img/chinchin-visual/cc-ui-1-session-w800.webp" width="240" height="132.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbWC0)"/><rect x=".5" y=".5" width="239" height="131.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="34" y="246.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依序選電影、日期與場次</text>
+<text x="330" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">02</tspan> 選擇座位</text>
+<g transform="translate(330 90)"><rect width="240" height="132.6" rx="7" fill="#fff" filter="url(#ccbWS)"/><image href="../img/chinchin-visual/cc-ui-2-seat-w800.webp" width="240" height="132.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbWC0)"/><rect x=".5" y=".5" width="239" height="131.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="330" y="246.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">區分可選、已選擇與已售出</text>
+<text x="626" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">03</tspan> 選擇票種</text>
+<g transform="translate(626 90)"><rect width="240" height="132.6" rx="7" fill="#fff" filter="url(#ccbWS)"/><image href="../img/chinchin-visual/cc-ui-3-ticket-w800.webp" width="240" height="132.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbWC0)"/><rect x=".5" y=".5" width="239" height="131.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="626" y="246.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">頁籤切換一般、會員與銀行優惠，</text>
+<text x="626" y="265.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">加減按鈕選張數</text>
+<path d="M278 156.3 H324" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbWA)"/>
+<path d="M574 156.3 H620" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbWA)"/>
+<text x="598" y="146.3" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">下一步</text>
+<path d="M746.0 275.6 V295.6 H154.0 V339.6" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbWA)"/>
+<text x="34" y="333.6" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">04</tspan> 確認訂單明細</text>
+<g transform="translate(34 345.6)"><rect width="240" height="132.6" rx="7" fill="#fff" filter="url(#ccbWS)"/><image href="../img/chinchin-visual/cc-ui-4-confirm-w800.webp" width="240" height="132.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbWC0)"/><rect x=".5" y=".5" width="239" height="131.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="34" y="502.2" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">確認座位、票種與發票方式後付款</text>
+<path d="M278 411.9 H384" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbWA)"/>
+<text x="332" y="401.9" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">確認付款</text>
+<rect x="390" y="384.9" width="120" height="54" rx="8" fill="#fff" fill-opacity=".5" stroke="#1E1F1C" stroke-opacity=".42" stroke-dasharray="4 4"/>
+<text x="450" y="416.4" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">付款</text>
+<rect x="626" y="369.9" width="240" height="84" rx="10" fill="#fff" fill-opacity=".62"/>
+<path d="M514 411.9 H620" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ccbWA)"/>
+<text x="568" y="401.9" font-size="13" font-weight="600" fill="#1C4FA0" text-anchor="middle">付款失敗</text>
+<text x="642" y="397.9" font-size="13" font-weight="600" fill="#1C4FA0" text-anchor="start">例外</text>
+<text x="642" y="420.9" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">停留在原頁</text>
+<text x="642" y="440.9" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">以跳窗提示</text>
+</svg>
+<svg class="fb-board-svg fb-board-svg--narrow" viewBox="0 0 360 1294.8" role="img" aria-labelledby="ccbNT ccbND" xmlns="http://www.w3.org/2000/svg">
+<title id="ccbNT">親親影城線上購票流程圖（直式）</title>
+<desc id="ccbND">線上購票，依 WBS 頁面流程：01 選擇場次，依序選電影、日期與場次；02 選擇座位，座位表區分可選、已選擇與已售出，按「下一步」；03 選擇票種，頁籤切換一般、會員與銀行優惠，加減按鈕選張數；04 確認訂單明細，確認座位、票種與發票方式後，按「確認付款」進入付款。例外：付款失敗時停留在原頁，並以跳窗提示。</desc>
+<defs>
+<pattern id="ccbNG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="ccbNS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="ccbNC0"><rect width="280" height="154.7" rx="7"/></clipPath>
+<marker id="ccbNA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="360" height="1294.8" fill="url(#ccbNG)"/>
+<rect x="24" y="14" width="316" height="1050.8" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">線上購票<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">依 WBS 頁面流程</tspan></text>
+<text x="40" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">01</tspan> 選擇場次</text>
+<g transform="translate(40 90)"><rect width="280" height="154.7" rx="7" fill="#fff" filter="url(#ccbNS)"/><image href="../img/chinchin-visual/cc-ui-1-session-w800.webp" width="280" height="154.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbNC0)"/><rect x=".5" y=".5" width="279" height="153.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="40" y="266.7" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依序選電影、日期與場次</text>
+<path d="M180.0 276.7 V310.7" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbNA)"/>
+<text x="40" y="336.7" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">02</tspan> 選擇座位</text>
+<g transform="translate(40 348.7)"><rect width="280" height="154.7" rx="7" fill="#fff" filter="url(#ccbNS)"/><image href="../img/chinchin-visual/cc-ui-2-seat-w800.webp" width="280" height="154.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbNC0)"/><rect x=".5" y=".5" width="279" height="153.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="40" y="525.4" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">區分可選、已選擇與已售出</text>
+<path d="M180.0 535.4 V569.4" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbNA)"/>
+<text x="192" y="557.4" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">下一步</text>
+<text x="40" y="595.4" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">03</tspan> 選擇票種</text>
+<g transform="translate(40 607.4)"><rect width="280" height="154.7" rx="7" fill="#fff" filter="url(#ccbNS)"/><image href="../img/chinchin-visual/cc-ui-3-ticket-w800.webp" width="280" height="154.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbNC0)"/><rect x=".5" y=".5" width="279" height="153.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="40" y="784.1" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">頁籤切換一般、會員與銀行優惠，加減按鈕選張數</text>
+<path d="M180.0 794.1 V828.1" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbNA)"/>
+<text x="40" y="854.1" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#1C4FA0">04</tspan> 確認訂單明細</text>
+<g transform="translate(40 866.1)"><rect width="280" height="154.7" rx="7" fill="#fff" filter="url(#ccbNS)"/><image href="../img/chinchin-visual/cc-ui-4-confirm-w800.webp" width="280" height="154.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#ccbNC0)"/><rect x=".5" y=".5" width="279" height="153.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="40" y="1042.8" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">確認座位、票種與發票方式後付款</text>
+<path d="M180.0 1052.8 V1110.8" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#ccbNA)"/>
+<text x="192" y="1096.8" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">確認付款</text>
+<rect x="100" y="1116.8" width="160" height="48" rx="8" fill="#fff" fill-opacity=".5" stroke="#1E1F1C" stroke-opacity=".42" stroke-dasharray="4 4"/>
+<text x="180" y="1145.3" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">付款</text>
+<rect x="24" y="1188.8" width="316" height="92" rx="12" fill="#fff" fill-opacity=".62"/>
+<path d="M180.0 1168.8 V1196.8" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ccbNA)"/>
+<text x="40" y="1218.8" font-size="13" font-weight="600" fill="#1C4FA0" text-anchor="start">例外：付款失敗</text>
+<text x="40" y="1242.8" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">停留在原頁</text>
+<text x="40" y="1263.8" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">以跳窗提示</text>
+</svg>
+      <button type="button" class="fb-board-open" aria-haspopup="dialog" aria-controls="ccBoardZoom">放大檢視 <span aria-hidden="true">⤢</span></button>
+    </div>
+    <figcaption class="fb-cap">畫面為原專案 UI 設計稿（桌機版，裁切至主要內容）；流程依原專案 WBS 整理。點選流程圖可放大閱讀文字與畫面。</figcaption>
+    <dialog class="fb-zoom" id="ccBoardZoom" aria-label="線上購票流程圖（放大檢視）">
+      <div class="fb-zoom-stage" tabindex="0" aria-label="放大的流程圖，可捲動檢視"></div>
+      <button type="button" class="fb-zoom-close" aria-label="關閉">✕</button>
+    </dialog>
+  </figure>
   <figure class="case-figure case-media cc-tall">
     <span class="fig-media"><img src="../img/chinchin-case/function-map-v1.webp" alt="前台功能架構心智圖：從首頁展開會員專區、線上購票、場次查詢、電影介紹、活動公告、影城介紹與幫助中心的功能與分支" width="806" height="1024" loading="lazy"></span>
-    <figcaption><b>前台功能架構</b>在 Miro 整理各頁的功能與分支</figcaption>
+    <figcaption><b>前台功能架構</b>原專案文件，在 Miro 整理各頁的功能與分支</figcaption>
   </figure>
 </section>
 
@@ -490,13 +579,13 @@ body.v4.cc-article .v3-switch{display:flex;}
     <p>專案從 7 月下旬到 8 月中，約一個月，團隊分成企劃、設計與前端三條工作線。我製作時程表，把 PM、設計師與工程師每天的工作排在同一張表上；再用檢核點行事曆標出每週目標、上課討論與報告日，每天更新進度。</p>
     <p>設計與前端的工作有先後關係，所以我在每週目標裡寫清楚交接點，例如 Wireframe 先在週五前完成，假日製作 UI；UI 完成後，前端就能接著切版。</p>
   </div>
-  <ol class="cc-weeks case-media" aria-label="檢核點行事曆：每週目標">
+  <ol class="cc-weeks cc2-tl case-media" aria-label="檢核點行事曆：每週目標">
     <li><span class="cc-wk">Week 1 · 7/22–7/28</span><b>確定網站架構與 Wireframe</b><span class="cc-wk-d">原網站分析、前台架構、WBS、網站內容；Wireframe 單頁到多頁討論</span></li>
     <li><span class="cc-wk">Week 2 · 7/29–8/4</span><b>UI 全部完成，前端切版 60%</b><span class="cc-wk-d">後台架構、Logo 與品牌風格、首頁視覺；邊設計邊切版</span></li>
     <li><span class="cc-wk">Week 3 · 8/5–8/11</span><b>前端完成，週末開始測試</b><span class="cc-wk-d">UI 精稿、切版與 RWD；開始測試與 debug</span></li>
     <li><span class="cc-wk">Week 4 · 8/12–8/15</span><b>測試完成與最終簡報</b><span class="cc-wk-d">完整測試檢查、後台視覺、最後修正與報告</span></li>
   </ol>
-  <p class="case-note cc-note">依專案的時程表與檢核點行事曆整理。</p>
+  <p class="case-note cc-note">依原專案的時程表與檢核點行事曆整理。</p>
 </section>
 
 <section class="case-section" id="design">
@@ -505,11 +594,34 @@ body.v4.cc-article .v3-switch{display:flex;}
     <h2 class="onsite-title">從 Wireframe 到品牌與介面</h2>
   </div>
   <div class="case-text">
-    <p>依照網站架構產出 Wireframe，再完成前台桌機版與手機版的 UI。版面參考 Netflix、Disney+、Spotify 等影音串流平台的排版邏輯。</p>
+    <p>依照網站架構產出首頁、電影介紹、場次查詢、線上購票與會員專區等頁面的 Wireframe，再完成前台桌機版與手機版的 UI。版面參考 Netflix、Disney+、Spotify 等影音串流平台的排版邏輯。</p>
+    <p>以新增的線上購票為例，下方逐步對照同一頁的 Wireframe 與 UI，步驟與 WBS 中「選擇場次 → 選擇座位 → 選擇票種 → 付款」的流程一致。</p>
   </div>
-  <figure class="case-figure case-media">
-    <span class="fig-media"><img src="../img/chinchin-case/wireframe.webp" alt="多張灰階 Wireframe 斜向排列，包含首頁、電影列表、場次查詢、線上購票與會員中心" width="1024" height="576" loading="lazy"></span>
-    <figcaption><b>Wireframe</b>首頁、電影介紹、場次查詢、線上購票與會員中心等頁面</figcaption>
+  <figure class="cv cc2-wf case-media">
+    <div class="cc2-wf-head" aria-hidden="true"><span></span><span>Wireframe</span><span>UI</span></div>
+    <ol class="cc2-wf-list" aria-label="線上購票四個步驟的 Wireframe 與 UI 對照">
+      <li class="cc2-wf-row">
+        <p class="cc2-wf-step"><b class="cv-n">1</b><span><b>選擇場次</b>依序選<span class="nb">電影</span>、<span class="nb">日期</span>與<span class="nb">場次</span></span></p>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-wf-1-session-w800.webp" alt="選擇場次 Wireframe：灰階版面，左側電影、日期、場次三個下拉選單與查看座位、前往購票按鈕，右側為 Logo 預留區" width="800" height="442" loading="lazy" decoding="async"></span>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-ui-1-session-w800.webp" alt="選擇場次 UI：同樣的三個下拉選單與按鈕，右側換成親親影城標誌與標語，深色背景帶品牌色光暈" width="800" height="442" loading="lazy" decoding="async"></span>
+      </li>
+      <li class="cc2-wf-row">
+        <p class="cc2-wf-step"><b class="cv-n">2</b><span><b>選擇座位</b><span class="nb">座位表</span>區分<span class="nb">可選</span>、<span class="nb">已選擇</span>與<span class="nb">已售出</span></span></p>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-wf-2-seat-w800.webp" alt="選擇座位 Wireframe：左側電影資訊，右側座位表與圖例，下方列出已選座位與下一步按鈕" width="800" height="442" loading="lazy" decoding="async"></span>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-ui-2-seat-w800.webp" alt="選擇座位 UI：左側換成電影海報，座位表加上排號與欄號，已選擇以橘色、已售出以綠色標示" width="800" height="442" loading="lazy" decoding="async"></span>
+      </li>
+      <li class="cc2-wf-row">
+        <p class="cc2-wf-step"><b class="cv-n">3</b><span><b>選擇票種</b><span class="nb">頁籤</span>切換<span class="nb">一般</span>、<span class="nb">會員</span>與<span class="nb">銀行優惠</span>，<span class="nb">加減按鈕</span><span class="nb">選張數</span></span></p>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-wf-3-ticket-w800.webp" alt="選擇票種 Wireframe：一般票種、會員優惠、銀行優惠三個頁籤，全票、半票、兒童票、愛心票各有加減按鈕" width="800" height="442" loading="lazy" decoding="async"></span>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-ui-3-ticket-w800.webp" alt="選擇票種 UI：相同的頁籤與四種票種列，左側為電影海報，已選座位以橘色標籤顯示" width="800" height="442" loading="lazy" decoding="async"></span>
+      </li>
+      <li class="cc2-wf-row">
+        <p class="cc2-wf-step"><b class="cv-n">4</b><span><b>確認訂單明細</b>確認<span class="nb">座位</span>、<span class="nb">票種</span>與<span class="nb">發票方式</span>後<span class="nb">付款</span></span></p>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-wf-4-confirm-w800.webp" alt="確認訂單明細 Wireframe：已選座位、已選票種、發票選項與票價小計，下方有取消與確認付款按鈕" width="800" height="442" loading="lazy" decoding="async"></span>
+        <span class="cv-shot cc2-shot"><img src="../img/chinchin-visual/cc-ui-4-confirm-w800.webp" alt="確認訂單明細 UI：相同的資訊順序，已選票種以藍、綠標籤區分，確認付款為藍色主要按鈕" width="800" height="442" loading="lazy" decoding="async"></span>
+      </li>
+    </ol>
+    <figcaption class="cv-note"><span>同一列為同一頁的原專案 Wireframe 與 UI 設計稿（桌機版，裁切至主要內容）。UI 沿用 Wireframe 的版面結構，加入海報、品牌色與座位狀態色。</span></figcaption>
   </figure>
   <div class="case-text cc-after">
     <p>團隊也重新設計品牌：Logo 以英文 CHIN CHIN 的首字「C」發想，搭配四個形象角色；色彩從「朝氣的」情緒版延伸出溫暖黃、熱情橙、專業藍與輕鬆綠，並作為按鈕與文字的標準色。</p>
@@ -522,22 +634,22 @@ body.v4.cc-article .v3-switch{display:flex;}
 
 <section class="case-section case-section--end case-outcome" id="qa">
   <div class="case-head">
-    <span class="detail-tag"><i class="detail-tag-dot"></i>05 · OUTCOME</span>
+    <span class="detail-tag"><i class="detail-tag-dot"></i>05 · VALIDATION &amp; OUTCOME</span>
     <h2 class="onsite-title">逐頁驗收，讓成品回到設計稿</h2>
   </div>
   <div class="case-text">
     <p>前端完成後，我主責前台驗收：用 QAQC 測試表逐頁比對 Figma 設計稿與實際網頁，記錄頁面位置、需要修改的地方與建議寫法，並標示緊急程度，請前端修正後改為「已修正」。我先完成第一輪測試，再由其他組員補測。</p>
-    <p>問題涵蓋排版間距、色票不一致、按鈕樣式與 RWD 顯示。測試時也發現流程沒有接上的地方，例如按下「確認付款」或「取消」後該去哪一頁，表中也補上了跳轉規則。</p>
+    <p>標為「緊急」的是流程沒有接上的地方：在「確認訂單」頁按下「確認付款」或「取消」後該去哪一頁，前端頁面還沒有接上。我在表中補上跳轉規則，例如「確認付款」後進入購票紀錄頁（訂單詳情），請前端優先處理。其他問題多是排版間距、色票不一致、按鈕樣式與 RWD 顯示。</p>
   </div>
   <div class="cc-table-wrap case-media" role="region" aria-label="QAQC 測試表節錄" tabindex="0">
     <table class="cc-table">
-      <caption>QAQC 測試表節錄</caption>
+      <caption>QAQC 測試表節錄<small class="cc-cap-k">節錄自原專案測試表</small></caption>
       <thead><tr><th scope="col">頁面</th><th scope="col">需修改的地方</th><th scope="col">修改內容</th><th scope="col">狀態</th></tr></thead>
       <tbody>
+        <tr><td data-label="頁面">線上購票｜確認訂單</td><td data-label="需修改的地方">按下「確認付款」</td><td data-label="修改內容">跳轉到購票紀錄頁（訂單詳情）</td><td data-label="狀態"><span class="cc-st is-urgent">緊急</span></td></tr>
         <tr><td data-label="頁面">全站</td><td data-label="需修改的地方">按鈕文字與 icon</td><td data-label="修改內容">依色彩標準：藍 #2A579B、黃 #FFD75A、橘 #FC951B、綠 #83D6B5</td><td data-label="狀態"><span class="cc-st">已修正</span></td></tr>
         <tr><td data-label="頁面">全站</td><td data-label="需修改的地方">頁面左右邊距</td><td data-label="修改內容">兩側距離統一，與「票價資訊」頁相同</td><td data-label="狀態"><span class="cc-st">已修正</span></td></tr>
         <tr><td data-label="頁面">線上購票｜選擇資訊</td><td data-label="需修改的地方">文字顏色</td><td data-label="修改內容">黃色色票有誤，改為 #FC951B</td><td data-label="狀態"><span class="cc-st">已修正</span></td></tr>
-        <tr><td data-label="頁面">線上購票｜確認訂單</td><td data-label="需修改的地方">按下「確認付款」</td><td data-label="修改內容">跳轉到購票紀錄頁（訂單詳情）</td><td data-label="狀態"><span class="cc-st is-urgent">緊急</span></td></tr>
         <tr><td data-label="頁面">幫助中心｜常見問題</td><td data-label="需修改的地方">標題與分隔線</td><td data-label="修改內容">橘色標題字級統一，線條改細</td><td data-label="狀態"><span class="cc-st">已修正</span></td></tr>
       </tbody>
     </table>
@@ -554,11 +666,11 @@ body.v4.cc-article .v3-switch{display:flex;}
 
 <div class="v3-dock">
   <div class="v3-switch is-floating" role="navigation" aria-label="專案切換">
-    <a class="v3-switch-item pe pe--prev" href="../gomaji/" aria-label="上一個專案：麻吉城市樂園 活動主視覺與網站">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/gomaji-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：麻吉城市樂園</span></a>
+    <a class="v3-switch-item pe pe--prev" href="../puli/" aria-label="上一個專案：埔里酒廠智慧導覽系統">←&nbsp;<span class="pe-thumb" aria-hidden="true"><img src="../img/next/puli-thumb.webp" width="144" height="78" alt="" decoding="async"></span>上一個<span class="pe-name" aria-hidden="true">：埔里酒廠智慧導覽</span></a>
     <span class="v3-sep" aria-hidden="true"></span>
     <a class="v3-switch-item" href="../index.html#works">所有專案</a>
     <span class="v3-sep" aria-hidden="true"></span>
-    <a class="v3-switch-item pe" href="../puli/" aria-label="下一個專案：埔里酒廠智慧導覽系統"><span class="pe-thumb" aria-hidden="true"><img src="../img/next/puli-thumb.webp" width="144" height="78" alt="" decoding="async"></span>下一個<span class="pe-name" aria-hidden="true">：埔里酒廠智慧導覽</span>&nbsp;→</a>
+    <a class="v3-switch-item pe" href="../mamypoko/" aria-label="下一個專案：嬌聯滿意寶寶 LINE 優惠券前台"><span class="pe-thumb" aria-hidden="true"><img src="../img/next/mamypoko-thumb.webp?v=2" width="144" height="78" alt="" decoding="async"></span>下一個<span class="pe-name" aria-hidden="true">：滿意寶寶 LINE 優惠券</span>&nbsp;→</a>
   </div>
 </div>
 
@@ -580,7 +692,7 @@ body.v4.cc-article .v3-switch{display:flex;}
   </div>
   <div class="ft-bottom">
     <p>© 2026 Helen Hsieh</p>
-    <a class="ft-top" href="#top" aria-label="返回頁面頂部"><span lang="en">TOP</span> <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5V3M4 7l4-4 4 4"/></svg></a>
+    <a class="ft-top" href="#top" aria-label="TOP 返回頁面頂部"><span lang="en">TOP</span> <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5V3M4 7l4-4 4 4"/></svg></a>
   </div>
 </footer>
 
@@ -682,6 +794,7 @@ document.querySelectorAll('video.loop-demo').forEach(v => {
 </script>
 <script src="../js/link-preview.js"></script>
 <script src="../js/site-footer.js"></script>
+<script src="../js/flowboard.js"></script>
 <script src="../js/site-cursor.js"></script>
 <script src="../js/hero-orb.js" data-host="body" data-page data-shift-y="-.15" data-alpha=".7" data-colors="140,170,225|90,130,205|195,212,240"></script>
 </body>

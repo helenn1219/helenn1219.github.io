@@ -1,0 +1,14 @@
+/* 案例開場：THE CHALLENGE / THE SOLUTION
+   放在 MY ROLE 右側欄（原本「專案挑戰」的位置）；≤899px 時 .v4-info-cols 變單欄，排在 MY ROLE 下方。
+   字級沿用既有系統：英文小標 14/500/.8px 強調色（同 MY ROLE 與章節小標），
+   中文主標 30/600/1.4（同章節 H2，≤540px 為 26）。不使用卡片、徽章或額外邊框。 */
+
+.v4 .cx-k{margin:0 0 10px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.8px;line-height:1.5;color:var(--accent);}
+/* 主標只在標點、空白與 <wbr> 處換行，避免在詞中斷開；過長時仍可斷行 */
+.v4 .cx-h{margin:0;font-family:var(--sans);font-size:30px;font-weight:600;letter-spacing:.8px;line-height:1.4;color:var(--text);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+.v4 .cx-item + .cx-item{margin-top:32px;}
+
+@media (max-width:540px){
+  .v4 .cx-h{font-size:26px;}
+}
+@media print{.v4 .cx{break-inside:avoid;}}

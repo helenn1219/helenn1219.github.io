@@ -305,6 +305,11 @@ body.v3-light.fox-article video{background:#fff;}
 <link rel="stylesheet" href="../css/site-logo.css">
 <link rel="stylesheet" href="../css/site-footer.css">
 <link rel="stylesheet" href="../css/case-next.css?v=10">
+<link rel="stylesheet" href="../css/case-spec.css">
+<link rel="stylesheet" href="../css/case-visual.css">
+<link rel="stylesheet" href="../css/case-cx.css">
+<link rel="stylesheet" href="../css/case-cx-static.css">
+<link rel="stylesheet" href="../css/flowboard.css">
 </head>
 <body id="top" class="case-template case-lede-first fox-article puli-v3 v3-light v4">
 <a class="skip" href="#main">跳到內容</a>
@@ -355,19 +360,15 @@ body.v3-light.fox-article video{background:#fff;}
     <div class="detail-meta-item"><div class="detail-meta-label">活動規模</div><div class="detail-meta-value"><span class="nb">約 3.5 萬人參與</span> · <span class="nb">7 個樓層</span></div></div>
     <div class="detail-meta-item"><div class="detail-meta-label">使用平台</div><div class="detail-meta-value"><span class="nb">員工 App</span> · <span class="nb">Web</span></div></div>
   </div>
+  <section class="cx" aria-label="設計挑戰與設計方案">
+    <div class="cx-item cx-item--c"><p class="cx-k">設計挑戰</p><h2 class="cx-h"><span class="cx-ln">如何將無障礙需求</span><wbr><span class="cx-ln">整合至既有<wbr>導覽流程？</span></h2></div>
+    <div class="cx-item cx-item--s"><p class="cx-k">設計方案</p><h2 class="cx-h"><span class="cx-ln">切換路線，</span><wbr><span class="cx-ln">不中斷<wbr>原本的任務</span></h2></div>
+  </section>
   <div class="v4-info-cols">
     <div class="case-role">
-      <h2>我的工作</h2>
-      <p>參與資訊架構與操作流程規劃，負責搜尋、路線規劃與地點資訊介面，以及導覽地圖、App／Web 共用元件與介面規範。</p>
-      <p>客戶提出無障礙需求後，我提出雙模式切換的介面方案。地點分類由 PM 規劃，攤位位置與路徑資料由 PM 提供或確認。</p>
-    </div>
-    <div class="case-role v4-challenges">
-      <h2>專案挑戰</h2>
-      <ul class="v4-q">
-        <li><a href="#search"><span class="v4-q-t">找到地點後，如何接續規劃路<span class="v4-q-tail">線<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#modes"><span class="v4-q-t">加入無障礙路線，且切換時不必重新設<span class="v4-q-tail">定<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-        <li><a href="#map"><span class="v4-q-t">如何把工程圖整理成易讀的導覽地<span class="v4-q-tail">圖<span class="v4-q-arr" aria-hidden="true">→</span></span></span></a></li>
-      </ul>
+      <h2>我的角色</h2>
+      <p>參與資訊架構與操作流程規劃，負責搜尋、路線規劃與地點資訊介面，以及導覽地圖、App／Web <span class="nb">共用元件</span>與介面規範。</p>
+      <p>客戶提出無障礙需求後，我提出雙模式切換的介面方案。</p>
     </div>
   </div>
 </div>
@@ -392,22 +393,139 @@ body.v3-light.fox-article video{background:#fff;}
     <h2 class="onsite-title">從搜尋地點接續規劃路線</h2>
   </div>
   <div class="case-text">
-    <p>場館範圍大，訪客需要查找攤位、廁所與電梯等地點。我依 PM 提供的分類，設計搜尋入口、結果列表與選取後的操作，讓訪客找到地點後，就能設為起點或終點，再查看路線。</p>
+    <p>場館範圍大，訪客需要查找攤位、廁所與電梯等地點。我設計搜尋入口、結果列表與選取後的操作，讓訪客找到地點後，直接設為起點或終點，接著查看路線。</p>
   </div>
-  <div class="case-row fox-row-phones3 case-media">
-    <figure class="case-figure" style="--r:0.4607">
-      <span class="fig-media device-trim"><img src="../img/foxconn-mockup/mockup-1-w1080.webp" alt="App 搜尋位置：搜尋框下方列出 B1 的符合位置" width="1080" height="1920" loading="lazy"></span>
-      <figcaption><b>搜尋結果列表</b>輸入後列出符合的地點</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.4607">
-      <span class="fig-media device-trim"><img src="../img/foxconn-mockup/mockup-3-w1080.webp" alt="App 選取地點後：上方分類標籤，底部卡片有設為起點與設為終點按鈕" width="1080" height="1920" loading="lazy"></span>
-      <figcaption><b>選取地點後</b>上方為 PM 提供的分類；底部可直接設為起點或終點</figcaption>
-    </figure>
-    <figure class="case-figure" style="--r:0.4607">
-      <span class="fig-media device-trim"><img src="../img/foxconn-mockup/mockup-5-w1080.webp" alt="App 路徑規劃：終點已帶入大園美式漢堡，起點欄位下方列出點擊地圖圖標、在地圖上選擇等選項" width="1080" height="1920" loading="lazy"></span>
-      <figcaption><b>設定起點</b>選好終點後進入路徑規劃，接著選擇起點</figcaption>
-    </figure>
-  </div>
+  <figure class="fb-board">
+    <div class="fb-board-canvas">
+<svg class="fb-board-svg fb-board-svg--wide" viewBox="0 0 900 679.16" role="img" aria-labelledby="fxbWT fxbWD" xmlns="http://www.w3.org/2000/svg">
+<title id="fxbWT">台北大巨蛋導覽：搜尋地點並規劃路線流程圖</title>
+<desc id="fxbWD">搜尋地點並規劃路線：01 搜尋，輸入後列出建議地點，點選建議地點；02 選取地點，底部卡片可直接設為起點或設為終點，按「設為終點」；03 設定起點，終點已帶入，起點可點地圖或從清單選，選擇起點；04 顯示路線，可切換步行／無障礙，播放模擬導覽。例外：查無地點時，搜尋框下方顯示「沒有資料」。切換路線模式：在步行與無障礙之間切換，起點與終點保持不變，模式標示由步行改為無障礙，路線依所選模式更新。</desc>
+<defs>
+<pattern id="fxbWG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="fxbWS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="fxbWC0"><rect width="96" height="207.6" rx="7"/></clipPath>
+<clipPath id="fxbWC1"><rect width="66" height="142.72" rx="7"/></clipPath>
+<clipPath id="fxbWC2"><rect width="96" height="162.56" rx="7"/></clipPath>
+<marker id="fxbWA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="900" height="679.16" fill="url(#fxbWG)"/>
+<rect x="14" y="14" width="872" height="347.6" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="30" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">搜尋地點並規劃路線</text>
+<text x="34" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">01</tspan> 搜尋</text>
+<g transform="translate(34 90)"><rect width="96" height="207.6" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-s1-suggest-w480.webp" width="96" height="207.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC0)"/><rect x=".5" y=".5" width="95" height="206.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="34" y="321.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">輸入後列出建議地點</text>
+<text x="253" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">02</tspan> 選取地點</text>
+<g transform="translate(253 90)"><rect width="96" height="207.6" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-s2-poi-w480.webp" width="96" height="207.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC0)"/><rect x=".5" y=".5" width="95" height="206.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/><rect x="2.9" y="183.1" width="90.2" height="23.3" rx="3" fill="none" stroke="#003087" stroke-width="1.8"/></g>
+<text x="253" y="321.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">底部卡片可直接</text>
+<text x="253" y="340.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">「設為起點／設為終點」</text>
+<text x="472" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">03</tspan> 設定起點</text>
+<g transform="translate(472 90)"><rect width="96" height="207.6" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-s3-start-w480.webp" width="96" height="207.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC0)"/><rect x=".5" y=".5" width="95" height="206.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="472" y="321.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">終點已帶入；</text>
+<text x="472" y="340.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">起點可點地圖或從清單選</text>
+<text x="691" y="78" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">04</tspan> 顯示路線</text>
+<g transform="translate(691 90)"><rect width="96" height="207.6" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-s4-route-w480.webp" width="96" height="207.6" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC0)"/><rect x=".5" y=".5" width="95" height="206.6" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="691" y="321.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可切換步行／無障礙</text>
+<text x="691" y="340.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">播放模擬導覽</text>
+<path d="M134 193.8 H247" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<text x="191.5" y="183.8" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">點選建議地點</text>
+<path d="M353 193.8 H466" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<text x="410.5" y="183.8" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">設為終點</text>
+<path d="M572 193.8 H685" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<text x="629.5" y="183.8" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="middle">選擇起點</text>
+<rect x="14" y="381.6" width="272" height="208.725" rx="12" fill="#fff" fill-opacity=".62"/>
+<path d="M82.0 331.6 V423.6" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#fxbWA)"/>
+<text x="30" y="405.6" font-size="13" font-weight="600" fill="#003087" text-anchor="start">例外</text>
+<text x="92" y="405.6" font-size="13" font-weight="600" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">查無地點</text>
+<g transform="translate(49 429.6)"><rect width="66" height="142.725" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-x-noresult-w480.webp" width="66" height="142.725" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC1)"/><rect x=".5" y=".5" width="65" height="141.725" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="130" y="455.6" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">搜尋無結果</text>
+<text x="130" y="477.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">搜尋框下方顯示</text>
+<text x="130" y="496.6" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">「沒有資料」</text>
+<rect x="302" y="381.6" width="584" height="283.56" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="318" y="406.6" font-size="14.5" font-weight="600" fill="#1E1F1C">切換路線模式<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">起點與終點保持不變</tspan></text>
+<path d="M739.0 351.6 V451.6" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<text x="749" y="421.6" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">切換步行／無障礙</text>
+<text x="613" y="445.6" font-size="14" font-weight="600" fill="#1E1F1C">步行</text>
+<text x="769" y="445.6" font-size="14" font-weight="600" fill="#1E1F1C">無障礙</text>
+<g transform="translate(613 457.6)"><rect width="96" height="162.56" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-mode-walk-w600.webp" width="96" height="162.56" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC2)"/><rect x=".5" y=".5" width="95" height="161.56" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<g transform="translate(769 457.6)"><rect width="96" height="162.56" rx="7" fill="#fff" filter="url(#fxbWS)"/><image href="../img/foxconn-visual/fx-mode-accessible-w600.webp" width="96" height="162.56" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbWC2)"/><rect x=".5" y=".5" width="95" height="161.56" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<path d="M715.0 530.88 H763.0" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<path d="M763.0 546.88 H715.0" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbWA)"/>
+<text x="613" y="644.16" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">切換前</text>
+<text x="769" y="644.16" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">切換後</text>
+<text x="330" y="509.88" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">起點、終點</text>
+<text x="426" y="509.88" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">保持不變</text>
+<text x="330" y="543.88" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">模式標示</text>
+<text x="426" y="543.88" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">步行改為無障礙</text>
+<text x="330" y="577.88" font-size="14" font-weight="600" fill="#1E1F1C" text-anchor="start">路線</text>
+<text x="426" y="577.88" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依所選模式更新</text>
+</svg>
+<svg class="fb-board-svg fb-board-svg--narrow" viewBox="0 0 360 1321.36" role="img" aria-labelledby="fxbNT fxbND" xmlns="http://www.w3.org/2000/svg">
+<title id="fxbNT">台北大巨蛋導覽：搜尋地點並規劃路線流程圖（直式）</title>
+<desc id="fxbND">搜尋地點並規劃路線：01 搜尋，輸入後列出建議地點，點選建議地點；02 選取地點，底部卡片可直接設為起點或設為終點，按「設為終點」；03 設定起點，終點已帶入，起點可點地圖或從清單選，選擇起點；04 顯示路線，可切換步行／無障礙，播放模擬導覽。例外：查無地點時，搜尋框下方顯示「沒有資料」。切換路線模式：在步行與無障礙之間切換，起點與終點保持不變，模式標示由步行改為無障礙，路線依所選模式更新。</desc>
+<defs>
+<pattern id="fxbNG" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1E1F1C" fill-opacity=".12"/></pattern>
+<filter id="fxbNS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1F1C" flood-opacity=".13"/></filter>
+<clipPath id="fxbNC0"><rect width="72" height="155.7" rx="7"/></clipPath>
+<clipPath id="fxbNC1"><rect width="36" height="77.85" rx="7"/></clipPath>
+<clipPath id="fxbNC2"><rect width="96" height="162.56" rx="7"/></clipPath>
+<marker id="fxbNA" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.5 1.6 8.6 5 1.5 8.4" fill="none" stroke="#1E1F1C" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="360" height="1321.36" fill="url(#fxbNG)"/>
+<rect x="24" y="14" width="316" height="880.8" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="39" font-size="14.5" font-weight="600" fill="#1E1F1C">搜尋地點並規劃路線</text>
+<g transform="translate(40 70)"><rect width="72" height="155.7" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-s1-suggest-w480.webp" width="72" height="155.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC0)"/><rect x=".5" y=".5" width="71" height="154.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="88" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">01</tspan> 搜尋</text>
+<text x="126" y="110" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">輸入後列出建議地點</text>
+<g transform="translate(40 285.7)"><rect width="72" height="155.7" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-s2-poi-w480.webp" width="72" height="155.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC0)"/><rect x=".5" y=".5" width="71" height="154.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/><rect x="2.2" y="137.3" width="67.7" height="17.4" rx="3" fill="none" stroke="#003087" stroke-width="1.8"/></g>
+<text x="126" y="303.7" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">02</tspan> 選取地點</text>
+<text x="126" y="325.7" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">底部卡片可直接</text>
+<text x="126" y="344.7" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">「設為起點／設為終點」</text>
+<g transform="translate(40 501.4)"><rect width="72" height="155.7" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-s3-start-w480.webp" width="72" height="155.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC0)"/><rect x=".5" y=".5" width="71" height="154.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="519.4" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">03</tspan> 設定起點</text>
+<text x="126" y="541.4" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">終點已帶入；</text>
+<text x="126" y="560.4" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">起點可點地圖或從清單選</text>
+<g transform="translate(40 717.1)"><rect width="72" height="155.7" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-s4-route-w480.webp" width="72" height="155.7" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC0)"/><rect x=".5" y=".5" width="71" height="154.7" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="126" y="735.1" font-size="14" font-weight="600" fill="#1E1F1C"><tspan font-weight="600" fill="#003087">04</tspan> 顯示路線</text>
+<text x="126" y="757.1" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">可切換步行／無障礙</text>
+<text x="126" y="776.1" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">播放模擬導覽</text>
+<path d="M76.0 233.7 V277.7" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<text x="88" y="260.7" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">點選建議地點</text>
+<path d="M76.0 449.4 V493.4" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<text x="88" y="476.4" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">設為終點</text>
+<path d="M76.0 665.1 V709.1" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<text x="88" y="692.1" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">選擇起點</text>
+<path d="M118 154 H120" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#fxbNA)"/>
+<g transform="translate(126 134)"><rect width="36" height="77.85" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-x-noresult-w480.webp" width="36" height="77.85" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC1)"/><rect x=".5" y=".5" width="35" height="76.85" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<text x="174" y="146" font-size="13" font-weight="600" fill="#003087" text-anchor="start">例外：查無地點</text>
+<text x="174" y="167" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">搜尋無結果</text>
+<text x="174" y="186" font-size="12.5" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">顯示「沒有資料」</text>
+<path d="M76.0 880.8 V934.8" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<text x="88" y="921.8" font-size="13" font-weight="500" fill="#1E1F1C" fill-opacity=".88" text-anchor="start">切換步行／無障礙</text>
+<rect x="24" y="938.8" width="316" height="368.56" rx="12" fill="#fff" fill-opacity=".62"/>
+<text x="40" y="963.8" font-size="14.5" font-weight="600" fill="#1E1F1C">切換路線模式<tspan dx="10" font-size="13" font-weight="400" fill-opacity=".7">起點與終點保持不變</tspan></text>
+<text x="58" y="994.8" font-size="14" font-weight="600" fill="#1E1F1C">步行</text>
+<text x="210" y="994.8" font-size="14" font-weight="600" fill="#1E1F1C">無障礙</text>
+<g transform="translate(58 1006.8)"><rect width="96" height="162.56" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-mode-walk-w600.webp" width="96" height="162.56" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC2)"/><rect x=".5" y=".5" width="95" height="161.56" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<g transform="translate(210 1006.8)"><rect width="96" height="162.56" rx="7" fill="#fff" filter="url(#fxbNS)"/><image href="../img/foxconn-visual/fx-mode-accessible-w600.webp" width="96" height="162.56" preserveAspectRatio="xMidYMid slice" clip-path="url(#fxbNC2)"/><rect x=".5" y=".5" width="95" height="161.56" rx="6.5" fill="none" stroke="#1E1F1C" stroke-opacity=".16"/></g>
+<path d="M160 1080.08 H204" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<path d="M204 1096.08 H160" fill="none" stroke="#1E1F1C" stroke-opacity=".55" stroke-width="1.4" marker-end="url(#fxbNA)"/>
+<text x="58" y="1191.36" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">切換前</text>
+<text x="210" y="1191.36" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">切換後</text>
+<text x="40" y="1231.36" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">起點、終點</text>
+<text x="126" y="1231.36" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">保持不變</text>
+<text x="40" y="1257.36" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">模式標示</text>
+<text x="126" y="1257.36" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">步行改為無障礙</text>
+<text x="40" y="1283.36" font-size="13.5" font-weight="600" fill="#1E1F1C" text-anchor="start">路線</text>
+<text x="126" y="1283.36" font-size="13" fill="#1E1F1C" fill-opacity=".72" text-anchor="start">依所選模式更新</text>
+</svg>
+      <button type="button" class="fb-board-open" aria-haspopup="dialog" aria-controls="fxBoardZoom">放大檢視 <span aria-hidden="true">⤢</span></button>
+    </div>
+    <figcaption class="fb-cap">畫面為原專案手機版截圖，依操作順序排列；「切換路線模式」的兩張取自手機瀏覽器測試錄影。地點與攤位名稱為活動當時的資料。點選流程圖可放大閱讀文字與畫面。</figcaption>
+    <dialog class="fb-zoom" id="fxBoardZoom" aria-label="搜尋與規劃路線流程圖（放大檢視）">
+      <div class="fb-zoom-stage" tabindex="0" aria-label="放大的流程圖，可捲動檢視"></div>
+      <button type="button" class="fb-zoom-close" aria-label="關閉">✕</button>
+    </dialog>
+  </figure>
 </section>
 
 <section class="case-section" id="modes">
@@ -417,7 +535,7 @@ body.v3-light.fox-article video{background:#fff;}
   </div>
   <div class="fox-aside">
     <div class="case-text fox-aside-main">
-      <p>我將步行／無障礙模式切換與模擬導航入口放在同一排，保留地圖顯示空間，也讓操作區排列更整齊。我也提出在切換模式時保留已選擇的起點與終點，讓訪客不用重新設定地點，就能查看另一種路線。</p>
+      <p>客戶提出要支援無障礙路線，沒有指定做法。如果切換模式就要重新設定起訖點，訪客得再搜尋一次地點。我提出雙模式切換：切換時保留已設定的起點與終點，只更新模式標示與路線。版面上，我把模式切換與「模擬導航」放在同一排，保留手機上的地圖空間。</p>
     </div>
     <figure class="case-figure case-figure--video fox-aside-media">
       <video class="loop-demo" width="888" height="1504" muted loop playsinline preload="none" tabindex="0" poster="../video/poster-foxconn-route-modes.jpg" aria-label="手機瀏覽器測試錄影：設定起點與終點，從步行切換為無障礙模式後起終點不變，再播放模擬導覽。點擊或按空白鍵可暫停／播放"><source src="../video/foxconn-route-modes-w600.mp4" type="video/mp4"></video>
@@ -432,7 +550,7 @@ body.v3-light.fox-article video{background:#fff;}
   </div>
   <div class="fox-aside fox-aside--after">
     <div class="case-text fox-aside-main">
-      <p>訪客自行選擇起點與終點後，可播放模擬導覽並調整速度；跨越樓層時，畫面會自動切換至對應樓層。這些功能由 PM 依過往類似專案提出，我負責介面與操作方式的設計。</p>
+      <p>訪客自行選擇起點與終點後，可播放模擬導覽並調整速度；跨越樓層時，畫面會自動切換至對應樓層。我負責這些功能的介面與操作方式設計。</p>
     </div>
     <figure class="case-figure case-figure--video fox-aside-media">
       <video class="loop-demo" src="../video/foxconn-speeds-demo-w600.mp4" poster="../video/poster-foxconn-speeds-demo.jpg" width="886" height="1508" style="width:100%;height:auto;aspect-ratio:886/1508;object-fit:contain" muted loop playsinline preload="none" tabindex="0" aria-label="手機瀏覽器測試錄影：設定起點與終點後播放模擬導覽。點擊或按空白鍵可暫停／播放"></video>
@@ -643,6 +761,7 @@ document.querySelectorAll('video.loop-demo').forEach(v => {
 </script>
 <script src="../js/link-preview.js"></script>
 <script src="../js/site-footer.js"></script>
+<script src="../js/flowboard.js"></script>
 <script src="../js/site-cursor.js"></script>
 <script src="../js/hero-orb.js" data-host="body" data-page data-shift-y="-.15" data-alpha=".7" data-colors="161,183,221|120,151,206|203,215,236"></script>
 </body>

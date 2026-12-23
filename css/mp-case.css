@@ -1,0 +1,151 @@
+/* 滿意寶寶案例頁專用元件（只作用於 .mp-article）
+   沿用原網站的 Design System：主欄寬、字級（內文 18/1.8、圖說 14/1.7、表格 15/1.65）、
+   強調色 var(--accent)、面板底色 #ECE8E0（同 .cv 的 --cv-panel）。不覆寫共用元件的版面行為。 */
+
+.mp-article{--mp-ink:var(--text,#1E1F1C);--mp-dim:rgba(30,31,28,.74);--mp-line:rgba(30,31,28,.16);--mp-panel:#ECE8E0;}
+
+/* 共用圖說 */
+.mp-article .mp-cap{margin-top:14px;font-size:14px;line-height:1.7;color:var(--mp-dim);}
+
+/* ── 01 兌換流程圖板 ───────────────────────────────── */
+.mp-article .mp-board{margin:32px 0 0;}
+.mp-article .mp-board-canvas{max-width:420px;border-radius:14px;background:var(--mp-panel);overflow:hidden;}
+.mp-article .mp-board-svg{display:block;width:100%;height:auto;font-family:'Manrope','Noto Sans TC',sans-serif;}
+.mp-article .mp-board-svg--wide{display:none;}
+/* 流程圖放大檢視 */
+.mp-article .mp-board-canvas{position:relative;cursor:zoom-in;}
+.mp-article .mp-board-open{position:absolute;right:12px;top:12px;padding:4px 12px;border:0;border-radius:99px;background:rgba(30,31,28,.78);font:inherit;font-size:13px;line-height:1.6;color:#fff;cursor:pointer;}
+.mp-article .mp-board-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.mp-article .mp-zoom{width:min(96vw,1400px);max-width:none;height:fit-content;max-height:min(94vh,1200px);margin:auto;padding:0;border:0;border-radius:12px;background:#ECE8E0;color:var(--mp-ink);box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;}
+.mp-article .mp-zoom::backdrop{background:rgba(20,20,18,.72);}
+.mp-article .mp-zoom-stage{width:100%;max-height:min(94vh,1200px);overflow:auto;overscroll-behavior:contain;}
+.mp-article .mp-zoom-stage > svg{display:block;width:max(100%,1100px);height:auto;font-family:'Manrope','Noto Sans TC',sans-serif;}
+.mp-article .mp-zoom-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.mp-article .mp-zoom-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;line-height:1;color:var(--mp-ink);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+.mp-article .mp-zoom-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@container (min-width:780px){
+  .mp-article .mp-board-canvas{max-width:none;}
+  .mp-article .mp-board-open{top:auto;bottom:12px;}
+  .mp-article .mp-board-svg--wide{display:block;}
+  .mp-article .mp-board-svg--narrow{display:none;}
+}
+
+/* ── 02 引線標註特寫（原設計稿局部） ─────────────────── */
+.mp-article .mp-closeup{margin:32px 0 0;container:mpcu / inline-size;}
+.mp-article .mp-cu{--h:.775em;position:relative;container-type:inline-size;}
+.mp-article .mp-cu > img{display:block;width:44%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(30,31,28,.1),0 18px 32px -26px rgba(30,31,28,.45);}
+.mp-article .mp-cu ul{list-style:none;margin:0;padding:0;}
+.mp-article .mp-cu li{position:absolute;top:var(--y);left:calc(44% + 36px);right:0;transform:translateY(calc(-1 * var(--h)));font-size:14px;line-height:1.55;color:var(--mp-dim);}
+.mp-article .mp-cu li b{display:block;font-weight:600;color:var(--mp-ink);}
+.mp-article .mp-cu li::before{content:"";position:absolute;top:var(--h);right:calc(100% + 8px);width:calc(44cqw * (1 - var(--x)) + 28px);border-top:1px solid var(--accent);}
+.mp-article .mp-cu li::after{content:"";position:absolute;top:calc(var(--h) - 3.5px);right:calc(100% + 8px + 44cqw * (1 - var(--x)) + 28px - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #fff;}
+/* 兩側標註（確認提示） */
+.mp-article .mp-cu--both > img{width:40%;margin:0 auto;}
+.mp-article .mp-cu--both li{left:calc(70% + 28px);}
+.mp-article .mp-cu--both li::before{width:calc(40cqw * (1 - var(--x)) + 20px);}
+.mp-article .mp-cu--both li::after{right:calc(100% + 8px + 40cqw * (1 - var(--x)) + 20px - 3.5px);}
+.mp-article .mp-cu--both li.is-l{left:0;right:calc(70% + 28px);text-align:right;}
+.mp-article .mp-cu--both li.is-l::before{right:auto;left:calc(100% + 8px);width:calc(40cqw * var(--x) + 20px);}
+.mp-article .mp-cu--both li.is-l::after{right:auto;left:calc(100% + 8px + 40cqw * var(--x) + 20px - 3.5px);}
+.mp-article .mp-closeup figcaption{margin-top:14px;font-size:14px;line-height:1.7;color:var(--mp-dim);}
+@container mpcu (max-width:400px){
+  .mp-article .mp-cu{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:18px;align-items:start;}
+  .mp-article .mp-cu > img{width:100%;margin:0;}
+  .mp-article .mp-cu ul{display:flex;flex-direction:column;gap:12px;}
+  .mp-article .mp-cu li{position:static;transform:none;text-align:left;}
+  .mp-article .mp-cu li::before,.mp-article .mp-cu li::after{display:none;}
+}
+@container mpcu (min-width:401px) and (max-width:440px){
+  /* 單側標註在窄欄（Prototype 旁）縮短引線，讓標註文字維持一行 */
+  .mp-article .mp-cu:not(.mp-cu--both) li{left:calc(44% + 26px);}
+  .mp-article .mp-cu:not(.mp-cu--both) li::before{width:calc(44cqw * (1 - var(--x)) + 18px);}
+  .mp-article .mp-cu:not(.mp-cu--both) li::after{right:calc(100% + 8px + 44cqw * (1 - var(--x)) + 18px - 3.5px);}
+}
+/* 兩側標註：中等寬度縮小圖片、加寬兩側文字欄；更窄時改成圖在左、標註在右的清單 */
+@container mpcu (min-width:621px) and (max-width:780px){
+  .mp-article .mp-cu--both > img{width:34%;}
+  .mp-article .mp-cu--both li{left:calc(67% + 24px);}
+  .mp-article .mp-cu--both li.is-l{right:calc(67% + 24px);}
+  .mp-article .mp-cu--both li::before{width:calc(34cqw * (1 - var(--x)) + 16px);}
+  .mp-article .mp-cu--both li::after{right:calc(100% + 8px + 34cqw * (1 - var(--x)) + 16px - 3.5px);}
+  .mp-article .mp-cu--both li.is-l::before{width:calc(34cqw * var(--x) + 16px);}
+  .mp-article .mp-cu--both li.is-l::after{left:calc(100% + 8px + 34cqw * var(--x) + 16px - 3.5px);}
+}
+@container mpcu (max-width:620px){
+  .mp-article .mp-cu--both{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:18px;align-items:start;}
+  .mp-article .mp-cu--both > img{width:100%;margin:0;}
+  .mp-article .mp-cu--both ul{display:flex;flex-direction:column;gap:12px;}
+  .mp-article .mp-cu--both li,.mp-article .mp-cu--both li.is-l{position:static;transform:none;text-align:left;}
+  .mp-article .mp-cu--both li::before,.mp-article .mp-cu--both li::after{display:none;}
+}
+
+/* ── 02 文字 × 手機 Prototype ─────────────────────── */
+.mp-article .mp-split-text > .case-text{max-width:none;}
+.mp-article .mp-proto{margin:48px auto 0;width:max-content;max-width:100%;}
+.mp-article .mp-proto figcaption{max-width:316px;margin:4px auto 0;text-align:center;font-size:14px;line-height:1.7;color:var(--mp-dim);}
+.mp-article .mp-split + .case-text{margin-top:48px;}
+@container (min-width:780px){
+  .mp-article .mp-split{display:grid;grid-template-columns:minmax(0,1fr) 316px;column-gap:56px;align-items:start;}
+  .mp-article .mp-proto{margin:0;}
+}
+.mp-article .cs-more > .cv-spec{margin-top:0;}
+
+/* ── 04 字級組合示意（依原規則重製） ─────────────────── */
+.mp-article .mv-type > .mp-type{grid-column:2 / -1;}
+.mp-article .mp-type{margin:0;padding:22px 24px 6px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--mp-line);}
+.mp-article .mp-type dl{margin:0;}
+.mp-article .mp-type dl > div{display:grid;grid-template-columns:5.5em minmax(0,1fr);column-gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid var(--mp-line);}
+.mp-article .mp-type dl > div:first-child{border-top:0;padding-top:2px;}
+.mp-article .mp-type dt{font-size:14px;font-weight:500;letter-spacing:.4px;color:var(--accent);}
+.mp-article .mp-type dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;font-family:'Noto Sans TC',sans-serif;color:var(--mp-ink);}
+.mp-article .mp-type dd span{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;}
+.mp-article .mp-type .t-b{font-weight:600;}
+.mp-article .mp-type .t19{font-size:19px;}.mp-article .mp-type .t21{font-size:21px;}
+.mp-article .mp-type .t15{font-size:15px;}.mp-article .mp-type .t17{font-size:17px;}
+.mp-article .mp-type .t14{font-size:14px;}.mp-article .mp-type .t16{font-size:16px;}
+.mp-article .mp-type .t20{font-size:20px;}.mp-article .mp-type .t22{font-size:22px;}
+.mp-article .mp-type dd small{font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--mp-dim);letter-spacing:.2px;}
+.mp-article .mp-type figcaption{margin:6px 0 14px;font-size:14px;line-height:1.7;color:var(--mp-dim);}
+@media (max-width:760px){
+  .mp-article .mv-type{align-items:start;}
+  .mp-article .mv-type > .mp-type{grid-column:2;}
+  .mp-article .mp-type{padding:16px 16px 4px;}
+  .mp-article .mp-type dl > div{grid-template-columns:minmax(0,1fr);row-gap:4px;}
+}
+
+/* ── CMS 對應表（不放 CMS 截圖） ───────────────────── */
+.mp-article .mp-map .cv-map{margin-top:0;}
+
+/* ── 本案例既有元件的小字級統一（圖說 14/1.7、表格 15/1.65） ── */
+.mp-article .cv-map{font-size:15px;line-height:1.65;}
+.mp-article .cv-map thead th{font-size:14px;}
+.mp-article .cs-source{font-size:14px;line-height:1.7;}
+.mp-article .mv-node figcaption{line-height:1.7;}
+.mp-article .mv-ev{font-size:14px;line-height:1.5;}
+.mp-article .mv-ev small{font-size:13px;}
+.mp-article .mv-sm-out i{font-size:13px;}
+.mp-article .mv-back{font-size:14px;}
+.mp-article .mv-legend{font-size:14px;line-height:1.7;}
+.mp-article .mv-data{font-size:13px;}
+@media (max-width:760px){.mp-article .cv-map{font-size:15px;}}
+
+
+/* 03 狀態圖：筆電寬度（1101–1365px）有左側目錄，橫排放不下（右欄文字最窄只剩約 20px），
+   改用與平板相同的直式排法。規則與 case-visual.css 的 ≤900px 版相同。 */
+@media (min-width:1101px) and (max-width:1365px){
+  .mp-article .mv-sm{grid-template-columns:minmax(0,1fr);}
+  .mp-article .mv-sm > *{grid-column:1 !important;grid-row:auto !important;}
+  .mp-article .mv-node{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;}
+  .mp-article .mv-node .cv-shot{width:74px;margin:0;}
+  .mp-article .mv-node figcaption{margin-top:0;}
+  .mp-article .mv-ev{flex-direction:row;align-items:center;gap:10px;margin:8px 0 8px 36px;padding:6px 0 6px 14px;border-left:2px solid var(--cv-arrow);text-align:left;}
+  .mp-article .mv-ev::before,.mp-article .mv-ev::after{display:none;}
+  .mp-article .mv-ev span{padding:0;}
+  .mp-article .mv-ev small{margin-top:0;}
+  .mp-article .mv-sm-out{padding-left:0;}
+  .mp-article .mv-sm-out::before,.mp-article .mv-sm-out .mv-node .cv-shot::before{display:none;}
+  .mp-article .mv-sm-out .mv-node{grid-template-columns:74px minmax(0,1fr);}
+  .mp-article .mv-sm-out .mv-node .cv-shot{width:74px;}
+  .mp-article .mv-back{margin-top:14px;text-align:left;padding:0 0 0 14px;border-left:1.5px dashed var(--accent);}
+  .mp-article .mv-back::before{display:none;}
+}

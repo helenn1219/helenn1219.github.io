@@ -1,0 +1,82 @@
+/* 對照版開場：專案資訊 → 設計挑戰／設計方案卡片 → 我的角色
+   卡片外觀與最新版相同（左右等寬、箭頭在正中間），但是靜態的：不做亮起動畫、不掃光。
+   箭頭只表示閱讀方向，不是按鈕。小標與主標的基本樣式在 case-cx.css。 */
+body.v4.puli-article{--cx-rgb:196,36,66;--cx-a:.061;}
+body.v4.mp-article{--cx-rgb:214,150,20;--cx-a:.069;}
+body.v4.mu-article{--cx-rgb:30,134,62;--cx-a:.074;}
+body.v4.cc-article{--cx-rgb:22,98,214;--cx-a:.06;}
+body.v4.gm-article{--cx-rgb:240,110,20;--cx-a:.069;}
+body.v4.fox-article{--cx-rgb:22,98,214;--cx-a:.06;}
+
+/* ---------- 卡片 ---------- */
+body.v4 .v3-intro .cx{
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h60M55 5l7 7-7 7'/%3E%3C/svg%3E");
+  --arrow-s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
+  --fs:24px;--aw:64px;--gap:60px;--px:48px;--py:34px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--aw) minmax(0,1fr);
+  column-gap:var(--gap);
+  margin-top:36px;
+  padding:var(--py) var(--px);
+  border-radius:20px;
+  background:rgba(var(--cx-rgb),var(--cx-a));
+}
+body.v4 .v3-intro .cx-item{margin:0;}
+body.v4 .v3-intro .cx-item--c{order:1;}
+body.v4 .v3-intro .cx-item--s{order:3;}
+body.v4 .v3-intro .cx-h{font-size:var(--fs);line-height:1.45;}
+body.v4 .v3-intro .cx-item--c .cx-h{font-weight:500;color:rgba(30,31,28,.78);}
+body.v4 .v3-intro .cx::before{
+  content:"";
+  order:2;
+  align-self:center;
+  width:var(--aw);
+  height:24px;
+  background:var(--accent);
+  -webkit-mask:var(--arrow) center / contain no-repeat;
+  mask:var(--arrow) center / contain no-repeat;
+}
+
+/* 卡片下方接「我的角色」（整列，文字寬度同最新版） */
+body.v4 .v3-intro .cx + .v4-info-cols{display:block;margin-top:44px;}
+body.v4 .v3-intro .cx + .v4-info-cols .case-role p{max-width:820px;}
+
+/* ---------- 各寬度（與最新版相同的換行位置） ---------- */
+@media(min-width:1600px){
+  body.v4 .v3-intro .cx{--fs:27px;--gap:64px;--px:56px;--py:38px;}
+}
+/* 左右各兩行；鴻海字短，1366 以上各一行 */
+@media(min-width:1100px){
+  body.v4 .v3-intro .cx-h{white-space:nowrap;}
+  body.v4 .v3-intro .cx-ln{display:block;}
+}
+@media(min-width:1366px){
+  body.v4.fox-article .v3-intro .cx-ln{display:inline;}
+  body.v4.fox-article .v3-intro .cx-h wbr{display:none;}
+}
+@media(max-width:1365px){
+  body.v4.fox-article .v3-intro .cx-ln{display:block;}
+  body.v4.fox-article .v3-intro .cx-h > wbr{display:none;}
+}
+@media(min-width:1240px) and (max-width:1439px){
+  body.v4 .v3-intro .cx{--fs:1.68vw;--gap:48px;--px:36px;--py:32px;}
+}
+@media(min-width:1100px) and (max-width:1239px){
+  body.v4 .v3-intro .cx{--fs:20px;--aw:40px;--gap:20px;--px:36px;--py:32px;}
+}
+/* 平板：左右等寬，自然換行 */
+@media(min-width:769px) and (max-width:1099px){
+  body.v4 .v3-intro .cx{--fs:22px;--aw:26px;--gap:28px;--px:32px;--py:30px;}
+  body.v4 .v3-intro .cx::before{height:26px;-webkit-mask-image:var(--arrow-s);mask-image:var(--arrow-s);}
+}
+/* 手機：挑戰在上、方案在下 */
+@media(max-width:768px){
+  body.v4 .v3-intro .cx{--fs:22px;--px:24px;--py:24px;grid-template-columns:minmax(0,1fr);row-gap:12px;margin-top:32px;border-radius:16px;}
+  body.v4 .v3-intro .cx::before{width:22px;height:22px;margin-left:-3px;transform:rotate(90deg);-webkit-mask-image:var(--arrow-s);mask-image:var(--arrow-s);}
+  body.v4 .v3-intro .cx-item--s{padding-top:14px;}
+  body.v4 .v3-intro .cx + .v4-info-cols{margin-top:36px;}
+}
+@media print{body.v4 .v3-intro .cx{break-inside:avoid;}}
+
+/* 段落小標（01 · FLOW 這類）前面的圓點不顯示 */
+body.v4 .detail-tag-dot{display:none;}
