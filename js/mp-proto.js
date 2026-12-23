@@ -22,9 +22,10 @@
     ec: '<b>電商通路</b>　顯示折價序號，複製後到平台使用。'
   };
   var NOTE = {
-    redeemClose: '倒數中關閉視窗後的畫面，原專案仍待確認，示範中不模擬。',
+    redeemClose: '示範中不模擬倒數途中關閉視窗。',
     end: '示範到此結束。按「重新開始」可以再操作一次。',
     copy: '已複製示範序號（無法實際使用）。',
+    copyFail: '無法自動複製，請手動選取序號。',
     login: '原設計會前往電商平台登入；示範中不開啟外部網站。'
   };
 
@@ -65,7 +66,7 @@
               '</div>' +
               '<h3 class="mpp-ct">示範商品（S 號）$100 元折價券</h3>' +
               '<p class="mpp-time"><i aria-hidden="true"></i>2026-12-01 10:00～2027-02-28 10:00</p>' +
-              '<p class="mpp-desc">使用說明示意使用說明示意使用說明示意使用說明示意使用說明示意</p>' +
+              '<p class="mpp-desc">限所選通路使用一次；開始兌換後 30 分鐘內有效。</p>' +
             '</article>' +
           '</div>' +
           '<div class="mpp-dim" data-el="dim" hidden></div>' +
@@ -165,6 +166,7 @@
 
     function show(next, focus) {
       state = next;
+      clearTimeout(toastT); el.toast.textContent = '';
       Object.keys(views).forEach(function (k) {
         var v = views[k], on = k === next;
         if (on) {
@@ -204,7 +206,7 @@
         var v = root.querySelector('input[name="' + id + '-c"]:checked').value;
         channel = CHANNELS.filter(function (c) { return c.id === v; })[0];
         if (channel.type === 'ec') { show('ec', true); return; }
-        el.cfname.textContent = channel.name;
+        el.cfname.textContent = channel.name + (/[A-Za-z0-9]$/.test(channel.name) ? ' ' : '');
         el.cfname.style.color = channel.color;
         show('confirm', true);
       },
@@ -220,11 +222,11 @@
       redeemClose: function () { toast(NOTE.redeemClose); },
       end: function () { toast(NOTE.end); },
       copy: function () {
-        var done = function () { toast(NOTE.copy); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('DEMO-EC-0000').then(done, done); else done();
+        var done = function () { toast(NOTE.copy); }, fail = function () { toast(NOTE.copyFail); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('DEMO-EC-0000').then(done, fail); else fail();
       },
       login: function () { toast(NOTE.login); },
-      ff: function () { if (state === 'redeem') { endAt = Date.now() + 10000; tick(); toast('已快轉：剩 10 秒。'); } },
+      ff: function () { if (state === 'redeem' && endAt - Date.now() > 10000) { endAt = Date.now() + 10000; tick(); toast('已快轉：剩 10 秒。'); } },
       reset: function () {
         stop(); clearTimeout(toastT); el.toast.textContent = '';
         var first = root.querySelector('input[name="' + id + '-c"]'); if (first) first.checked = true;

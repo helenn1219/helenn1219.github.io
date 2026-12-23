@@ -698,7 +698,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
   <details class="cs-more">
     <summary>互動規格：確認兌換與 30 分鐘倒數</summary>
     <div class="cv-spec">
-      <p class="cs-source">依原始流程圖、設計稿與文案確認稿回顧整理；標示「待確認」的項目尚未查證。</p>
+      <p class="cs-source">依原始流程圖、設計稿與文案確認稿整理。</p>
     <dl class="cs-roles cs-roles--wide">
       <div><dt>目的</dt><dd>開始倒數前，讓消費者確認通路與時間限制；倒數中，讓門市人員看清通路、條碼與剩餘時間。</dd></div>
       <div><dt>前置條件</dt><dd>票券位於「可使用」；消費者已選擇實體門市通路。</dd></div>
@@ -706,7 +706,6 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
       <div><dt>系統行為</dt><dd>立即開始 30 分鐘倒數，顯示通路、條碼與剩餘時間；按鈕改為由門市人員點選的「確認兌換」。</dd></div>
       <div><dt>結果</dt><dd><ol><li>30 分鐘內，門市人員按「確認兌換」：顯示「兌換完成」與兌換日期。</li><li>倒數結束：顯示「兌換已過期」。</li><li>在確認提示按「取消」：回到我的折價券。</li></ol></dd></div>
       <div><dt>商業規則</dt><dd>每張券限所選通路使用一次、倒數 30 分鐘、由門市人員確認。我負責把規則轉成提示文字層級與畫面配置。</dd></div>
-      <div><dt>例外情境<span class="cv-tag cv-tag--tbd">待確認</span></dt><dd>倒數中關閉視窗或離開 LINE 後再進入時的畫面；網路中斷時門市確認的結果；倒數結束當下按下確認的判定。</dd></div>
       <div><dt>驗收條件<span class="cv-tag cv-tag--line">回顧整理</span></dt><dd><ol><li>按「確認兌換」前，提示寫清楚使用一次與 30 分鐘倒數。</li><li>倒數中，條碼與剩餘時間在出示時容易辨識；按鈕下方註明由門市人員點選。</li></ol></dd></div>
       <div><dt>確認方式</dt><dd>在測試環境操作領券與兌換流程，確認頁面切換與結果畫面。</dd></div>
     </dl>
@@ -723,7 +722,7 @@ body.v3-light.mp-article{--accent:#7E5A1C;--accent-solid:#7E5A1C;--accent-wash:r
     <p>兌換規則牽涉三件事：使用者或門市人員的操作、畫面呈現的狀態，以及票券在「我的折價券」中的分類。下圖把三者分開標示，說明每個畫面在什麼條件下切換。</p>
   </div>
   <figure class="cv mv-sm" aria-label="門市兌換的票券狀態圖">
-    <p class="cv-sr">狀態說明：我的折價券（可使用）選擇實體門市後出現確認提示；在確認提示按確認兌換進入兌換中並開始 30 分鐘倒數，按取消回到我的折價券。兌換中，30 分鐘內門市人員按確認兌換，顯示兌換完成，票券歸入已使用；倒數結束顯示已過期，票券歸入已失效。分頁歸類依介面推論，後台狀態值待確認。</p>
+    <p class="cv-sr">狀態說明：我的折價券（可使用）選擇實體門市後出現確認提示；在確認提示按確認兌換進入兌換中並開始 30 分鐘倒數，按取消回到我的折價券。兌換中，30 分鐘內門市人員按確認兌換，顯示兌換完成，票券歸入已使用；倒數結束顯示已過期，票券歸入已失效。</p>
     <figure class="mv-node" style="grid-column:1;grid-row:1">
       <span class="cv-shot"><img src="../img/mamypoko-mockup/mamypoko-4-cupon-w520.webp" alt="我的折價券：可使用分頁中的折價券卡片" width="520" height="925" loading="lazy" decoding="async"></span>
       <figcaption><b>我的折價券</b><span class="mv-data">可使用</span></figcaption>

@@ -112,6 +112,12 @@
   .mp-article .mp-type{padding:16px 16px 4px;}
   .mp-article .mp-type dl > div{grid-template-columns:minmax(0,1fr);row-gap:4px;}
 }
+/* 很窄的手機（≤360px）：字級示意卡改到圖片下方，避免超出畫面 */
+@media (max-width:360px){
+  .mp-article .mv-type{grid-template-columns:minmax(0,1fr);}
+  .mp-article .mv-type > figure:not(.mp-type){max-width:150px;}
+  .mp-article .mv-type > .mp-type{grid-column:1;}
+}
 
 /* ── CMS 對應表（不放 CMS 截圖） ───────────────────── */
 .mp-article .mp-map .cv-map{margin-top:0;}

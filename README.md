@@ -10,7 +10,7 @@
 | 路徑 | 內容 |
 |---|---|
 | `index.html` | 首頁 |
-| `puli/` `mamypoko/` `foxconn/` `museum/` `gomaji/` | 五個案例頁（埔里、滿意寶寶、鴻海、史博館、麻吉） |
+| `puli/` `chinchin/` `mamypoko/` `foxconn/` `museum/` `gomaji/` | 案例頁（埔里、親親影城、滿意寶寶、鴻海、史博館；麻吉在「更多作品」）；`mamypoko/prototype/` 為兌換流程互動展示 |
 | `css/home-v3-apply.css`、`js/home-v3-apply*.js` | 首頁樣式與互動（Hero、專案、更多作品） |
 | `css/site-footer.css`、`js/site-footer.js` | 全站共用頁尾（含上緣彈跳） |
 | `img/about-portrait.webp` | About 去背人像（剪貼印刷感與顆粒的樣式在 `css/home-v3-apply.css`，滑鼠位移在 `js/home-v3-apply-ui.js`） |
